@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker — V13 (Devanagari XML + Clean Image Flow)</title>
+<title>Ultimate PPT Maker — V14 (Theme Sync + No-Split Hindi Runs)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
@@ -162,7 +162,6 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
 .preview-table.is-solid td { background: rgba(11, 18, 32, 0.85) !important; }
 body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.95) !important; }
 
-/* Clean draggable/resizable image box — no arrow glyph */
 .draggable-img-box {
     position: relative; z-index: 12; cursor: grab; user-select: none;
     border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 12px;
@@ -193,8 +192,8 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     <div class="left-panel">
         <div class="header-row">
             <div>
-                <h2>PPT Studio Pro V13</h2>
-                <span class="brand-sub">Devanagari XML • Clean Flow • Polished UI</span>
+                <h2>PPT Studio Pro V14</h2>
+                <span class="brand-sub">Theme Sync • No-Split Hindi Runs • Clean Flow</span>
             </div>
             <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
@@ -227,6 +226,10 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
         <div class="switch-row">
             <span>Auto-Fit Slide (Off = ज़्यादा Text अगली Slide में)</span>
             <label class="switch"><input type="checkbox" id="autoFitToggle" checked><span class="slider-round"></span></label>
+        </div>
+        <div class="switch-row">
+            <span>Keep Hindi Ligatures Intact (No Split Runs)</span>
+            <label class="switch"><input type="checkbox" id="noSplitRunsToggle" checked><span class="slider-round"></span></label>
         </div>
 
         <div class="section-label">PPT & Table Typography (UI Locked)</div>
@@ -291,7 +294,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
             <span id="slideCountBadge" class="pill-badge">0 Slides</span>
         </div>
         <div class="tip-box">
-            <b>V13:</b> Editable PPTX में Devanagari XML (`lang: 'hi-IN'` + `cs` font mapping) जोड़ा गया है। इमेज के कोने से resize करने के लिए बिना arrow के clean corner handle दिया गया है, और इमेज के बीच में आने पर लाइनें natural flow में टूटती हैं।
+            <b>V14:</b> Editable PPTX में <code>ppt.theme</code> sync और <b>No-Split Hindi Runs</b> जोड़ा गया है ताकि <code>ल्द</code> जैसे जुड़े अक्षर अनावश्यक रूप से न टूटें। (Note: Google Fonts डिवाइस/PC में इंस्टॉल न होने पर PowerPoint/WPS अपना fallback फ़ॉन्ट दिखा सकता है।)
         </div>
         <div id="preview" class="preview-list"></div>
     </div>
@@ -332,7 +335,7 @@ $('fontFamily').addEventListener('change', async () => {
 ['lineSpacing', 'baseFontSize', 'tableBottomGap', 'tableBorderColor', 'thTextColor', 'tdTextColor', 'h1Color', 'h2Color', 'h3Color', 'boldColor', 'optColor', 'topM', 'bottomM', 'leftM', 'rightM'].forEach(id => {
     $(id).addEventListener('input', () => { applyPptFontAndTableStyles(); renderPreview(); saveState(); });
 });
-['includeAnswerToggle', 'tableTransparentToggle', 'autoFitToggle'].forEach(id => {
+['includeAnswerToggle', 'tableTransparentToggle', 'autoFitToggle', 'noSplitRunsToggle'].forEach(id => {
     $(id).addEventListener('change', () => { renderPreview(); saveState(); });
 });
 
@@ -512,22 +515,23 @@ $('importJsonBtn').onclick = () => {
     } catch (e) { alert('Invalid JSON: ' + e.message); }
 };
 
-$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV13'); renderPreview(); } };
+$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV14'); renderPreview(); } };
 
 function saveState() {
-    localStorage.setItem('pptStateProV13', JSON.stringify({
+    localStorage.setItem('pptStateProV14', JSON.stringify({
         data: DATA,
         margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
         fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
         colors: { h1: $('h1Color').value, h2: $('h2Color').value, h3: $('h3Color').value, bold: $('boldColor').value, opt: $('optColor').value, thTxt: $('thTextColor').value, tdTxt: $('tdTextColor').value, tBorder: $('tableBorderColor').value },
         tableGap: $('tableBottomGap').value, bg: $('bgSelect').value, theme: isLightMode, customBg: customBgDataUrl,
         htmlBox: $('htmlArea').value, includeAnswer: $('includeAnswerToggle').checked,
-        tableTransparent: $('tableTransparentToggle').checked, autoFit: $('autoFitToggle').checked
+        tableTransparent: $('tableTransparentToggle').checked, autoFit: $('autoFitToggle').checked,
+        noSplitRuns: $('noSplitRunsToggle').checked
     }));
 }
 
 function loadState() {
-    const raw = localStorage.getItem('pptStateProV13');
+    const raw = localStorage.getItem('pptStateProV14');
     if (raw) {
         const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
         if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
@@ -544,6 +548,7 @@ function loadState() {
         $('includeAnswerToggle').checked = st.includeAnswer !== undefined ? st.includeAnswer : true;
         $('tableTransparentToggle').checked = st.tableTransparent !== undefined ? st.tableTransparent : true;
         $('autoFitToggle').checked = st.autoFit !== undefined ? st.autoFit : true;
+        $('noSplitRunsToggle').checked = st.noSplitRuns !== undefined ? st.noSplitRuns : true;
     }
     applyPptFontAndTableStyles(); renderPreview();
 }
@@ -648,7 +653,6 @@ function renderPreview() {
             if (el.type === 'meta' || el.type === 'float-img') return;
             const row = document.createElement('div'); row.className = 'el-row';
 
-            // Natural flow split around centered/side images
             if (el.type !== 'table' && floatImgs.length) {
                 const hit = floatImgs.find(f => curYRatio >= (f.el.yRatio - 0.08) && curYRatio <= (f.el.yRatio + f.el.hRatio + 0.03));
                 if (hit) {
@@ -768,7 +772,7 @@ function measureSlideHeight(slideEl, mctx, fontFam, bSize, lineMult, maxWpx, tab
     return totalH;
 }
 
-// 1) EDITABLE PPTX WITH DEVANAGARI XML MAPPING
+// 1) EDITABLE PPTX WITH THEME SYNC & NO-SPLIT HINDI RUNS
 $('generateBtn').onclick = async () => {
     if (!DATA.length) return alert('No data!');
     const includeAns = $('includeAnswerToggle').checked;
@@ -780,11 +784,14 @@ $('generateBtn').onclick = async () => {
     try {
         const pxW = 1300, pxH = 710, dpi = 96;
         const m = { top: +$('topM').value, bottom: +$('bottomM').value, left: +$('leftM').value, right: +$('rightM').value };
+        const fontFam = $('fontFamily').value;
+        const noSplitRuns = $('noSplitRunsToggle').checked;
+
         const ppt = new PptxGenJS();
         ppt.defineLayout({ name: 'S', width: pxW / dpi, height: pxH / dpi });
         ppt.layout = 'S';
+        ppt.theme = { headFontFace: fontFam, bodyFontFace: fontFam };
 
-        const fontFam = $('fontFamily').value;
         const baseFontPx = +$('baseFontSize').value || 26;
         const lineMult = +$('lineSpacing').value || 1.32;
         const isTrans = $('tableTransparentToggle').checked;
@@ -827,14 +834,28 @@ $('generateBtn').onclick = async () => {
         });
 
         const toRuns = (txt, baseHex, boldHex, ptSize) => {
-            const parts = (txt || '').split(/(<b>.*?<\/b>)/g); const runs = [];
+            const raw = (txt || '').trim();
+            if (!raw) return [{ text: '', options: runOpt(ptSize, baseHex, false) }];
+
+            if (noSplitRuns) {
+                const fullBoldMatch = raw.match(/^<b>([\s\S]*)<\/b>$/);
+                if (fullBoldMatch && !fullBoldMatch[1].includes('<b>')) {
+                    return [{ text: fullBoldMatch[1], options: runOpt(ptSize, boldHex, true) }];
+                }
+                if (!raw.includes('<b>')) {
+                    return [{ text: raw, options: runOpt(ptSize, baseHex, false) }];
+                }
+            }
+
+            const parts = raw.split(/(<b>[\s\S]*?<\/b>)/g);
+            const runs = [];
             parts.forEach(part => {
                 if (!part) return;
                 const isB = part.startsWith('<b>') && part.endsWith('</b>');
                 const val = isB ? part.slice(3, -4) : part;
                 if (val) runs.push({ text: val, options: runOpt(ptSize, isB ? boldHex : baseHex, isB) });
             });
-            return runs.length ? runs : [{ text: '', options: runOpt(ptSize, baseHex, false) }];
+            return runs.length ? runs : [{ text: raw.replace(/<\/?b>/g, ''), options: runOpt(ptSize, baseHex, false) }];
         };
 
         slides.forEach(slideEl => {
@@ -951,7 +972,7 @@ $('generateBtn').onclick = async () => {
             });
         });
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V13_Editable.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V14_Editable.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
@@ -986,6 +1007,7 @@ $('generateExactBtn').onclick = async () => {
         const ppt = new PptxGenJS();
         ppt.defineLayout({ name: 'S', width: pxW / dpi, height: pxH / dpi });
         ppt.layout = 'S';
+        ppt.theme = { headFontFace: fontFam, bodyFontFace: fontFam };
 
         const colors = {
             h1: $('h1Color').value, h2: $('h2Color').value, h3: $('h3Color').value,
@@ -1134,7 +1156,7 @@ $('generateExactBtn').onclick = async () => {
             s.addImage({ data: c.toDataURL('image/png'), x: 0, y: 0, w: pxW / dpi, h: pxH / dpi });
         }
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V13_ExactFont.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V14_ExactFont.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
