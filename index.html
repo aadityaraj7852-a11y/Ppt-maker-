@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker — V15 (Mixed HTML+JSON • 6-Type MCQ Demo)</title>
+<title>Ultimate PPT Maker — V16 (Workflow • Backup • Clean MCQ Demo)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
@@ -86,12 +86,12 @@ input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10
 .mini-lbl { display: block; margin-top: 4px; font-size: 0.73em; color: var(--text-muted); font-weight: 700; }
 
 .btn {
-    width: 100%; padding: 10px 10px; border: 1px solid transparent; border-radius: 12px;
-    cursor: pointer; font-weight: 700; font-size: 0.84em; color: #fff;
+    width: 100%; padding: 9px 10px; border: 1px solid transparent; border-radius: 12px;
+    cursor: pointer; font-weight: 700; font-size: 0.83em; color: #fff;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.16s;
 }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
 .btn-purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
 .btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
@@ -127,9 +127,11 @@ body.light-mode .slide-card::before { background: rgba(255, 255, 255, 0.82); }
 
 .slide-header-bar {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 8px; font-size: 0.86em; color: var(--text-muted); position: relative; z-index: 5;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 8px; font-size: 0.84em; color: var(--text-muted); position: relative; z-index: 5;
 }
+.slide-hdr-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+.hdr-btn { width: auto; padding: 4px 8px; font-size: 0.8em; border-radius: 8px; }
 
 .slide-stage { position: relative; z-index: 2; flex: 1; overflow-y: auto; padding-right: 4px; }
 .el-row { position: relative; margin-bottom: 4px; padding: 3px 6px; border-radius: 10px; border: 1px solid transparent; transition: 0.15s; }
@@ -184,6 +186,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     cursor: nwse-resize; touch-action: none;
 }
 .clearfix::after { content: ""; clear: both; display: table; }
+.storage-warn { display:none; margin-top:8px; padding:8px 10px; border-radius:10px; font-size:0.78em; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.45); color:#fbbf24; }
 </style>
 </head>
 <body>
@@ -192,8 +195,8 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     <div class="left-panel">
         <div class="header-row">
             <div>
-                <h2>PPT Studio Pro V15</h2>
-                <span class="brand-sub">Mixed HTML+JSON • 6-Type MCQ Demo • Append Mode</span>
+                <h2>PPT Studio Pro V16</h2>
+                <span class="brand-sub">Reorder • Duplicate • Auto Q# • Undo • Backup</span>
             </div>
             <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
@@ -204,18 +207,28 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
             <button id="demoJsonBtn" class="btn btn-gray"><i class="fa fa-list-check"></i> 6-Type JSON</button>
             <button id="demoMixedBtn" class="btn btn-amber"><i class="fa fa-shuffle"></i> Mixed Demo</button>
         </div>
-        <textarea id="htmlArea" rows="6" placeholder="HTML नोट्स, JSON MCQ, या दोनों मिक्स (Theory → JSON → Theory) पेस्ट करें..."></textarea>
+        <textarea id="htmlArea" rows="5" placeholder="HTML नोट्स, JSON MCQ, या दोनों मिक्स (Theory → JSON → Theory) पेस्ट करें..."></textarea>
 
-        <div class="grid-3" style="margin-top: 10px;">
+        <div class="grid-3" style="margin-top: 8px;">
             <button id="importBtn" class="btn btn-blue"><i class="fa fa-file-import"></i> Import HTML</button>
             <button id="importJsonBtn" class="btn btn-purple"><i class="fa fa-layer-group"></i> Import JSON</button>
             <button id="importMixedBtn" class="btn btn-amber"><i class="fa fa-wand-magic-sparkles"></i> Import Mixed</button>
         </div>
-        <div class="grid-3" style="margin-top: 8px;">
+
+        <div class="section-label">Workflow & Safety Tools</div>
+        <div class="grid-3">
             <button id="addSlideBtn" class="btn btn-green"><i class="fa fa-plus"></i> Blank Slide</button>
-            <button id="copyCodeBtn" class="btn btn-gray"><i class="fa fa-copy"></i> Copy Slides</button>
-            <button id="clearBtn" class="btn btn-red"><i class="fa fa-trash"></i> Clear All</button>
+            <button id="renumberBtn" class="btn btn-blue"><i class="fa fa-arrow-down-1-9"></i> Auto Q#</button>
+            <button id="undoBtn" class="btn btn-gray" disabled><i class="fa fa-rotate-left"></i> Undo</button>
         </div>
+        <div class="grid-4" style="margin-top: 8px;">
+            <button id="copyCodeBtn" class="btn btn-gray" title="Copy Slides JSON"><i class="fa fa-copy"></i> Copy</button>
+            <button id="exportBackupBtn" class="btn btn-gray" title="Download JSON Backup"><i class="fa fa-download"></i> Backup</button>
+            <button id="importBackupBtn" class="btn btn-gray" title="Restore JSON Backup"><i class="fa fa-upload"></i> Restore</button>
+            <button id="clearBtn" class="btn btn-red" title="Clear All Slides"><i class="fa fa-trash"></i> Clear</button>
+        </div>
+        <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;">
+        <div id="storageWarn" class="storage-warn"></div>
 
         <div class="switch-row">
             <span>Append Mode (पुरानी स्लाइड के आगे जोड़ें)</span>
@@ -300,9 +313,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
             <span id="slideCountBadge" class="pill-badge">0 Slides</span>
         </div>
         <div class="tip-box">
-            <b>Theory + Quiz एक साथ कैसे लगाएँ?</b><br>
-            1) <b>Mixed तरीका:</b> टेक्स्ट बॉक्स में <code>&lt;h1&gt;...&lt;/h1&gt;</code> थ्योरी लिखें, उसके नीचे <code>[ { "question": ... } ]</code> JSON डालें, फिर और HTML लिखें — और <b>Import Mixed</b> दबाएँ। (<b>Mixed Demo</b> बटन दबाकर देखें।)<br>
-            2) <b>Append तरीका:</b> <b>Append Mode</b> ON करें, पहले HTML इम्पोर्ट करें, फिर बाद में JSON डालकर <b>Import JSON</b> दबाएँ।
+            <b>V16 Updates:</b> हर स्लाइड पर <b>↑/↓ Reorder</b> व <b>Duplicate</b> बटन, <b>Auto Q#</b> (Q1, Q2... री-नंबर), <b>Undo</b>, <b>Export/Restore JSON Backup</b>, सुरक्षित <b>LocalStorage Quota Guard</b>, और बिना टाइप लेबल के साफ <b>6-Type JSON Demo</b>।
         </div>
         <div id="preview" class="preview-list"></div>
     </div>
@@ -311,11 +322,32 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
 <script>
 const $ = id => document.getElementById(id);
 let DATA = [];
+let UNDO_SNAPSHOT = null;
 let isLightMode = false;
 let customBgDataUrl = null;
 let dragState = null;
 
 const getBgUrl = () => ($('bgSelect').value === 'custom' ? customBgDataUrl : null);
+
+function pushUndo() {
+    try {
+        UNDO_SNAPSHOT = JSON.stringify(DATA);
+        $('undoBtn').disabled = false;
+    } catch (_) {}
+}
+
+$('undoBtn').onclick = () => {
+    if (!UNDO_SNAPSHOT) return;
+    try {
+        DATA = JSON.parse(UNDO_SNAPSHOT);
+        UNDO_SNAPSHOT = null;
+        $('undoBtn').disabled = true;
+        saveState();
+        renderPreview();
+    } catch (e) {
+        alert('Undo failed: ' + e.message);
+    }
+};
 
 function applyPptFontAndTableStyles() {
     const fam = $('fontFamily').value;
@@ -372,7 +404,7 @@ $('bgImgUpload').onchange = e => {
         img.onload = () => {
             const c = document.createElement('canvas'); c.width = 1300; c.height = 710;
             c.getContext('2d').drawImage(img, 0, 0, 1300, 710);
-            customBgDataUrl = c.toDataURL('image/jpeg', 0.78);
+            customBgDataUrl = c.toDataURL('image/jpeg', 0.72);
             renderPreview(); saveState();
         };
         img.src = ev.target.result;
@@ -407,11 +439,11 @@ const DEMO_HTML = `<h1>राजस्थान का इतिहास — �
 </table>
 <p><b>नोट:</b> दिवेर के युद्ध को कर्नल टॉड ने <b>'मेवाड़ का मैराथन'</b> कहा था।</p>`;
 
-// ===== 2. 6-TYPE DEMO JSON (RPSC / REET EXAM STYLE) =====
+// ===== 2. CLEAN 6-TYPE DEMO JSON (NO TYPE LABELS) =====
 const DEMO_JSON_ARRAY = [
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 1: वस्तुनिष्ठ]</b> हल्दीघाटी के युद्ध (1576 ई.) के संदर्भ में निम्न में से कौन-सा कथन <b>सत्य नहीं</b> है?",
+    "question": "हल्दीघाटी के युद्ध (1576 ई.) के संदर्भ में निम्न में से कौन-सा कथन <b>सत्य नहीं</b> है?",
     "option": [
       "A) इस युद्ध को अबुल फजल ने 'खमनोर का युद्ध' कहा है।",
       "B) मेवाड़ सेना की हरावल पंक्ति का नेतृत्व हकीम खाँ सूर ने किया था।",
@@ -423,7 +455,7 @@ const DEMO_JSON_ARRAY = [
   },
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 2: कथन-कारण]</b> नीचे दिए गए कथन (A) और कारण (R) को पढ़कर सही उत्तर चुनिए:<br><b>कथन (A):</b> खानवा का युद्ध (1527 ई.) भारत में मुगल साम्राज्य की वास्तविक स्थापना का निर्णायक युद्ध था।<br><b>कारण (R):</b> इस युद्ध में बाबर ने राणा साँगा के विरुद्ध 'तुलुगमा युद्ध पद्धति' और तोपखाने का सफल प्रयोग किया था।",
+    "question": "नीचे दिए गए कथन (A) और कारण (R) को पढ़कर सही उत्तर चुनिए:<br><b>कथन (A):</b> खानवा का युद्ध (1527 ई.) भारत में मुगल साम्राज्य की वास्तविक स्थापना का निर्णायक युद्ध था।<br><b>कारण (R):</b> इस युद्ध में बाबर ने राणा साँगा के विरुद्ध 'तुलुगमा युद्ध पद्धति' और तोपखाने का सफल प्रयोग किया था।",
     "option": [
       "(A) A और R दोनों सही हैं तथा R, A की सही व्याख्या करता है",
       "(B) A और R दोनों सही हैं, पर R, A की सही व्याख्या नहीं करता",
@@ -435,7 +467,7 @@ const DEMO_JSON_ARRAY = [
   },
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 3: दो कथन आधारित]</b> निम्न दो कथनों पर विचार कीजिए:<br><b>कथन-I:</b> दिवेर का युद्ध अक्टूबर 1582 ई. में महाराणा प्रताप और मुगल किलेदार सुल्तान खाँ के मध्य लड़ा गया था।<br><b>कथन-II:</b> कर्नल जेम्स टॉड ने दिवेर के युद्ध को 'मेवाड़ का मैराथन' कहा है।",
+    "question": "निम्न दो कथनों पर विचार कीजिए:<br><b>कथन-I:</b> दिवेर का युद्ध अक्टूबर 1582 ई. में महाराणा प्रताप और मुगल किलेदार सुल्तान खाँ के मध्य लड़ा गया था।<br><b>कथन-II:</b> कर्नल जेम्स टॉड ने दिवेर के युद्ध को 'मेवाड़ का मैराथन' कहा है।",
     "option": [
       "(A) कथन-I सही, कथन-II गलत",
       "(B) कथन-I गलत, कथन-II सही",
@@ -447,7 +479,7 @@ const DEMO_JSON_ARRAY = [
   },
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 4: चार कथन]</b> राजस्थान के मध्यकालीन युद्धों के बारे में निम्नलिखित चार कथनों को पढ़िए:<br>1. तराइन का प्रथम युद्ध 1191 ई. में हुआ था।<br>2. गिरी-सुमेल का युद्ध 1544 ई. में जैसलमेर में लड़ा गया था।<br>3. गागरोन का युद्ध 1519 ई. में राणा साँगा ने जीता था।<br>4. बयाना के युद्ध में बाबर की सेना पराजित हुई थी।<br>उपर्युक्त में से कौन-सा कथन <b>गलत</b> है?",
+    "question": "राजस्थान के मध्यकालीन युद्धों के बारे में निम्नलिखित चार कथनों को पढ़िए:<br>1. तराइन का प्रथम युद्ध 1191 ई. में हुआ था।<br>2. गिरी-सुमेल का युद्ध 1544 ई. में जैसलमेर में लड़ा गया था।<br>3. गागरोन का युद्ध 1519 ई. में राणा साँगा ने जीता था।<br>4. बयाना के युद्ध में बाबर की सेना पराजित हुई थी।<br>उपर्युक्त में से कौन-सा कथन <b>गलत</b> है?",
     "option": [
       "A) केवल 1",
       "B) केवल 2",
@@ -459,7 +491,7 @@ const DEMO_JSON_ARRAY = [
   },
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 5: कूट आधारित]</b> निम्न युद्धों को उनके सही कालक्रम (प्राचीन से नवीन) में व्यवस्थित कर सही कूट चुनिए:<br>1. खानवा का युद्ध<br>2. दिवेर का युद्ध<br>3. तराइन का द्वितीय युद्ध<br>4. गिरी-सुमेल का युद्ध",
+    "question": "निम्न युद्धों को उनके सही कालक्रम (प्राचीन से नवीन) में व्यवस्थित कर सही कूट चुनिए:<br>1. खानवा का युद्ध<br>2. दिवेर का युद्ध<br>3. तराइन का द्वितीय युद्ध<br>4. गिरी-सुमेल का युद्ध",
     "option": [
       "A) 3, 1, 4, 2",
       "B) 1, 3, 2, 4",
@@ -471,7 +503,7 @@ const DEMO_JSON_ARRAY = [
   },
   {
     "module": "Rajasthan History",
-    "question": "<b>[प्रकार 6: मिलान टेबल]</b> सूची-I (युद्ध) को सूची-II (वर्ष) से सुमेलित कीजिए:<table><tr><th>सूची-I (युद्ध)</th><th>सूची-II (वर्ष)</th></tr><tr><td>(a) भूतला का युद्ध</td><td>1. 1519 ई.</td></tr><tr><td>(b) गागरोन का युद्ध</td><td>2. 1227 ई.</td></tr><tr><td>(c) बयाना का युद्ध</td><td>3. 1582 ई.</td></tr><tr><td>(d) दिवेर का युद्ध</td><td>4. 1527 ई.</td></tr></table>",
+    "question": "सूची-I (युद्ध) को सूची-II (वर्ष) से सुमेलित कीजिए:<table><tr><th>सूची-I (युद्ध)</th><th>सूची-II (वर्ष)</th></tr><tr><td>(a) भूतला का युद्ध</td><td>1. 1519 ई.</td></tr><tr><td>(b) गागरोन का युद्ध</td><td>2. 1227 ई.</td></tr><tr><td>(c) बयाना का युद्ध</td><td>3. 1582 ई.</td></tr><tr><td>(d) दिवेर का युद्ध</td><td>4. 1527 ई.</td></tr></table>",
     "option": [
       "A) (a)-2, (b)-1, (c)-4, (d)-3",
       "B) (a)-1, (b)-2, (c)-3, (d)-4",
@@ -484,7 +516,6 @@ const DEMO_JSON_ARRAY = [
 ];
 const DEMO_JSON = JSON.stringify(DEMO_JSON_ARRAY, null, 2);
 
-// ===== 3. MIXED DEMO (THEORY -> MCQ -> THEORY -> MCQ) =====
 const DEMO_MIXED = `<h1>भाग 1: हल्दीघाटी का युद्ध (थ्योरी)</h1>
 <p>18 जून 1576 को <b>महाराणा प्रताप</b> एवं <b>मानसिंह प्रथम</b> के मध्य यह ऐतिहासिक युद्ध हुआ।</p>
 <ul>
@@ -622,7 +653,6 @@ function parseJsonArrayToSlides(arr, startQNum = 1) {
     return slides;
 }
 
-// Helper to split mixed HTML + JSON arrays cleanly using bracket depth
 function splitMixedBlocks(input) {
     const blocks = [];
     let i = 0; const len = input.length; let htmlStart = 0;
@@ -662,13 +692,87 @@ function splitMixedBlocks(input) {
 }
 
 function commitSlides(newSlides) {
+    pushUndo();
     if ($('appendModeToggle').checked) DATA = DATA.concat(newSlides);
     else DATA = newSlides;
     renderPreview(); saveState();
 }
 
-$('addSlideBtn').onclick = () => { DATA.push([{ type: 'h2', text: 'Slide Title' }, { type: 'p', text: 'टेक्स्ट यहाँ लिखें...' }]); renderPreview(); saveState(); };
-$('copyCodeBtn').onclick = () => navigator.clipboard.writeText(JSON.stringify(DATA, null, 2)).then(() => alert('Copied!'));
+$('addSlideBtn').onclick = () => {
+    pushUndo();
+    DATA.push([{ type: 'h2', text: 'Slide Title' }, { type: 'p', text: 'टेक्स्ट यहाँ लिखें...' }]);
+    renderPreview(); saveState();
+};
+
+$('renumberBtn').onclick = () => {
+    if (!DATA.length) return;
+    pushUndo();
+    let qNum = 0;
+    DATA.forEach(slide => {
+        const isAns = slide.some(el => el.type === 'meta' && el.isAnswer);
+        const firstMcq = slide.find(el => el.type === 'mcq-q');
+        if (firstMcq) {
+            qNum++;
+            firstMcq.text = firstMcq.text.replace(/^Q\s*\d+\s*[\.\)]\s*/i, '');
+            firstMcq.text = `Q${qNum}. ${firstMcq.text}`;
+        } else if (isAns && qNum > 0) {
+            const solH = slide.find(el => el.type === 'h3' && /solution/i.test(el.text || ''));
+            if (solH) solH.text = `Q${qNum}. Solution`;
+        }
+    });
+    saveState(); renderPreview();
+    alert(`Auto-renumbered ${qNum} questions!`);
+};
+
+$('copyCodeBtn').onclick = () => navigator.clipboard.writeText(JSON.stringify(DATA, null, 2)).then(() => alert('Slides JSON copied!'));
+
+$('exportBackupBtn').onclick = () => {
+    const payload = {
+        version: 'V16',
+        exportedAt: new Date().toISOString(),
+        data: DATA,
+        settings: {
+            margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
+            fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
+            colors: { h1: $('h1Color').value, h2: $('h2Color').value, h3: $('h3Color').value, bold: $('boldColor').value, opt: $('optColor').value, thTxt: $('thTextColor').value, tdTxt: $('tdTextColor').value, tBorder: $('tableBorderColor').value },
+            tableGap: $('tableBottomGap').value, theme: isLightMode
+        }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'PPT_Studio_Backup_V16.json';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+};
+
+$('importBackupBtn').onclick = () => $('backupFileInput').click();
+$('backupFileInput').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        try {
+            const parsed = JSON.parse(ev.target.result);
+            const slides = Array.isArray(parsed) ? parsed : (parsed.data || []);
+            if (!Array.isArray(slides)) throw new Error('Invalid backup format');
+            pushUndo();
+            DATA = slides;
+            if (parsed.settings) {
+                const s = parsed.settings;
+                if (s.margins) { $('topM').value = s.margins.t; $('bottomM').value = s.margins.b; $('leftM').value = s.margins.l; $('rightM').value = s.margins.r; }
+                if (s.fonts) { $('fontFamily').value = s.fonts.fam; $('baseFontSize').value = s.fonts.size; $('lineSpacing').value = s.fonts.line; }
+                if (s.colors) {
+                    $('h1Color').value = s.colors.h1; $('h2Color').value = s.colors.h2; $('h3Color').value = s.colors.h3;
+                    $('boldColor').value = s.colors.bold; $('optColor').value = s.colors.opt;
+                    $('thTextColor').value = s.colors.thTxt; $('tdTextColor').value = s.colors.tdTxt; $('tableBorderColor').value = s.colors.tBorder;
+                }
+                if (s.tableGap !== undefined) $('tableBottomGap').value = s.tableGap;
+            }
+            applyPptFontAndTableStyles(); renderPreview(); saveState();
+            alert('Backup restored!');
+        } catch (err) { alert('Restore failed: ' + err.message); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+};
 
 $('importBtn').onclick = () => {
     const rawHtml = $('htmlArea').value.trim(); if (!rawHtml) return alert('Paste HTML!');
@@ -698,10 +802,18 @@ $('importMixedBtn').onclick = () => {
     commitSlides(combined);
 };
 
-$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV15'); renderPreview(); } };
+$('clearBtn').onclick = () => {
+    if (confirm('Clear all slides? (Undo उपलब्ध रहेगा)')) {
+        pushUndo();
+        DATA = []; $('htmlArea').value = '';
+        try { localStorage.removeItem('pptStateProV16'); } catch (_) {}
+        renderPreview();
+    }
+};
 
 function saveState() {
-    localStorage.setItem('pptStateProV15', JSON.stringify({
+    const warn = $('storageWarn');
+    const baseState = {
         data: DATA,
         margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
         fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
@@ -710,39 +822,69 @@ function saveState() {
         htmlBox: $('htmlArea').value, includeAnswer: $('includeAnswerToggle').checked,
         tableTransparent: $('tableTransparentToggle').checked, autoFit: $('autoFitToggle').checked,
         noSplitRuns: $('noSplitRunsToggle').checked, appendMode: $('appendModeToggle').checked
-    }));
+    };
+    try {
+        localStorage.setItem('pptStateProV16', JSON.stringify(baseState));
+        warn.style.display = 'none';
+    } catch (err) {
+        // Quota fallback: save slides/settings without large customBg image
+        try {
+            baseState.customBg = null;
+            localStorage.setItem('pptStateProV16', JSON.stringify(baseState));
+            warn.style.display = 'block';
+            warn.innerText = 'Storage limit: बैकग्राउंड इमेज ऑटो-सेव नहीं हुई। कृपया JSON Backup डाउनलोड करके रखें।';
+        } catch (err2) {
+            warn.style.display = 'block';
+            warn.innerText = 'LocalStorage भर चुका है! कृपया Backup बटन से डेटा सेव करें।';
+        }
+    }
 }
 
 function loadState() {
-    const raw = localStorage.getItem('pptStateProV15');
+    let raw = null;
+    try { raw = localStorage.getItem('pptStateProV16'); } catch (_) {}
     if (raw) {
-        const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
-        if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
-        if (st.fonts) { $('fontFamily').value = st.fonts.fam; $('baseFontSize').value = st.fonts.size; $('lineSpacing').value = st.fonts.line; }
-        if (st.colors) {
-            $('h1Color').value = st.colors.h1 || '#ffeb3b'; $('h2Color').value = st.colors.h2 || '#22c55e'; $('h3Color').value = st.colors.h3 || '#38bdf8';
-            $('boldColor').value = st.colors.bold || '#fb923c'; $('optColor').value = st.colors.opt || '#ffffff';
-            $('thTextColor').value = st.colors.thTxt || '#ffeb3b'; $('tdTextColor').value = st.colors.tdTxt || '#ffffff'; $('tableBorderColor').value = st.colors.tBorder || '#ffffff';
-        }
-        if (st.tableGap !== undefined) $('tableBottomGap').value = st.tableGap;
-        $('bgSelect').value = st.bg || 'none'; customBgDataUrl = st.customBg || null;
-        if ($('bgSelect').value === 'custom') $('bgImgUpload').style.display = 'block';
-        isLightMode = !!st.theme; if (isLightMode) { document.body.classList.add('light-mode'); $('themeToggle').innerText = '☀️ Light'; }
-        $('includeAnswerToggle').checked = st.includeAnswer !== undefined ? st.includeAnswer : true;
-        $('tableTransparentToggle').checked = st.tableTransparent !== undefined ? st.tableTransparent : true;
-        $('autoFitToggle').checked = st.autoFit !== undefined ? st.autoFit : true;
-        $('noSplitRunsToggle').checked = st.noSplitRuns !== undefined ? st.noSplitRuns : true;
-        $('appendModeToggle').checked = st.appendMode !== undefined ? st.appendMode : false;
+        try {
+            const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
+            if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
+            if (st.fonts) { $('fontFamily').value = st.fonts.fam; $('baseFontSize').value = st.fonts.size; $('lineSpacing').value = st.fonts.line; }
+            if (st.colors) {
+                $('h1Color').value = st.colors.h1 || '#ffeb3b'; $('h2Color').value = st.colors.h2 || '#22c55e'; $('h3Color').value = st.colors.h3 || '#38bdf8';
+                $('boldColor').value = st.colors.bold || '#fb923c'; $('optColor').value = st.colors.opt || '#ffffff';
+                $('thTextColor').value = st.colors.thTxt || '#ffeb3b'; $('tdTextColor').value = st.colors.tdTxt || '#ffffff'; $('tableBorderColor').value = st.colors.tBorder || '#ffffff';
+            }
+            if (st.tableGap !== undefined) $('tableBottomGap').value = st.tableGap;
+            $('bgSelect').value = st.bg || 'none'; customBgDataUrl = st.customBg || null;
+            if ($('bgSelect').value === 'custom') $('bgImgUpload').style.display = 'block';
+            isLightMode = !!st.theme; if (isLightMode) { document.body.classList.add('light-mode'); $('themeToggle').innerText = '☀️ Light'; }
+            $('includeAnswerToggle').checked = st.includeAnswer !== undefined ? st.includeAnswer : true;
+            $('tableTransparentToggle').checked = st.tableTransparent !== undefined ? st.tableTransparent : true;
+            $('autoFitToggle').checked = st.autoFit !== undefined ? st.autoFit : true;
+            $('noSplitRunsToggle').checked = st.noSplitRuns !== undefined ? st.noSplitRuns : true;
+            $('appendModeToggle').checked = st.appendMode !== undefined ? st.appendMode : false;
+        } catch (_) {}
     }
     applyPptFontAndTableStyles(); renderPreview();
 }
 
 const formatPreviewText = (t, bHex) => (t || '').replace(/<b>(.*?)<\/b>/g, `<span style="color:${bHex};font-weight:700;">$1</span>`);
 
-window.moveEl = (s, e, d) => { if (e+d<0 || e+d>=DATA[s].length) return; [DATA[s][e], DATA[s][e+d]] = [DATA[s][e+d], DATA[s][e]]; saveState(); renderPreview(); };
-window.delEl = (s, e) => { DATA[s].splice(e, 1); saveState(); renderPreview(); };
-window.deleteSlide = s => { DATA.splice(s, 1); saveState(); renderPreview(); };
-window.addTextToSlide = s => { DATA[s].push({ type: 'p', text: 'नया टेक्स्ट...' }); saveState(); renderPreview(); };
+window.moveEl = (s, e, d) => { if (e+d<0 || e+d>=DATA[s].length) return; pushUndo(); [DATA[s][e], DATA[s][e+d]] = [DATA[s][e+d], DATA[s][e]]; saveState(); renderPreview(); };
+window.delEl = (s, e) => { pushUndo(); DATA[s].splice(e, 1); saveState(); renderPreview(); };
+window.deleteSlide = s => { pushUndo(); DATA.splice(s, 1); saveState(); renderPreview(); };
+window.moveSlide = (s, d) => {
+    if (s + d < 0 || s + d >= DATA.length) return;
+    pushUndo();
+    [DATA[s], DATA[s + d]] = [DATA[s + d], DATA[s]];
+    saveState(); renderPreview();
+};
+window.duplicateSlide = s => {
+    pushUndo();
+    const copy = JSON.parse(JSON.stringify(DATA[s]));
+    DATA.splice(s + 1, 0, copy);
+    saveState(); renderPreview();
+};
+window.addTextToSlide = s => { pushUndo(); DATA[s].push({ type: 'p', text: 'नया टेक्स्ट...' }); saveState(); renderPreview(); };
 
 window.addImageToSlide = sIdx => {
     const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
@@ -756,7 +898,8 @@ window.addImageToSlide = sIdx => {
                 const maxW = 700; const ratio = Math.min(1, maxW / img.width);
                 c.width = Math.round(img.width * ratio); c.height = Math.round(img.height * ratio);
                 c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                DATA[sIdx].push({ type: 'float-img', url: c.toDataURL('image/jpeg', 0.85), xRatio: 0.64, yRatio: 0.14, wRatio: 0.32, hRatio: 0.36 });
+                pushUndo();
+                DATA[sIdx].push({ type: 'float-img', url: c.toDataURL('image/jpeg', 0.80), xRatio: 0.64, yRatio: 0.14, wRatio: 0.32, hRatio: 0.36 });
                 saveState(); renderPreview();
             };
             img.src = ev.target.result;
@@ -807,10 +950,13 @@ function renderPreview() {
         const isMcq = slide.some(el => el.type === 'mcq-q');
         const badge = isAns ? '<span style="color:var(--sub-accent);">(Answer)</span>' : (isMcq ? '<span style="color:#38bdf8;">(MCQ)</span>' : '');
         hdr.innerHTML = `<span><b>Slide #${sIdx + 1}</b> ${badge}</span>
-            <div style="display:flex;gap:6px;">
-                <button class="btn btn-green" style="width:auto;padding:4px 10px;font-size:0.8em;" onclick="addTextToSlide(${sIdx})">+ Text</button>
-                <button class="btn btn-blue" style="width:auto;padding:4px 10px;font-size:0.8em;" onclick="addImageToSlide(${sIdx})">+ Image</button>
-                <button class="btn btn-red" style="width:auto;padding:4px 10px;font-size:0.8em;" onclick="deleteSlide(${sIdx})"><i class="fa fa-trash"></i></button>
+            <div class="slide-hdr-actions">
+                <button class="btn btn-gray hdr-btn" title="Move Up" onclick="moveSlide(${sIdx},-1)"><i class="fa fa-arrow-up"></i></button>
+                <button class="btn btn-gray hdr-btn" title="Move Down" onclick="moveSlide(${sIdx},1)"><i class="fa fa-arrow-down"></i></button>
+                <button class="btn btn-purple hdr-btn" title="Duplicate Slide" onclick="duplicateSlide(${sIdx})"><i class="fa fa-copy"></i></button>
+                <button class="btn btn-green hdr-btn" onclick="addTextToSlide(${sIdx})">+ Text</button>
+                <button class="btn btn-blue hdr-btn" onclick="addImageToSlide(${sIdx})">+ Image</button>
+                <button class="btn btn-red hdr-btn" title="Delete Slide" onclick="deleteSlide(${sIdx})"><i class="fa fa-trash"></i></button>
             </div>`;
         card.appendChild(hdr);
 
@@ -958,6 +1104,8 @@ function measureSlideHeight(slideEl, mctx, fontFam, bSize, lineMult, maxWpx, tab
     return totalH;
 }
 
+const nextFrame = () => new Promise(r => requestAnimationFrame(r));
+
 // 1) EDITABLE PPTX
 $('generateBtn').onclick = async () => {
     if (!DATA.length) return alert('No data!');
@@ -965,7 +1113,7 @@ $('generateBtn').onclick = async () => {
     const slides = DATA.filter(s => includeAns || !s.some(el => el.type === 'meta' && el.isAnswer));
     if (!slides.length) return alert('No slides to export.');
 
-    const btn = $('generateBtn'); btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Generating...';
+    const btn = $('generateBtn'); btn.disabled = true; btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Preparing 0/${slides.length}...`;
 
     try {
         const pxW = 1300, pxH = 710, dpi = 96;
@@ -1036,7 +1184,11 @@ $('generateBtn').onclick = async () => {
             return runs.length ? runs : [{ text: raw.replace(/<\/?b>/g, ''), options: runOpt(ptSize, baseHex, false) }];
         };
 
-        slides.forEach(slideEl => {
+        for (let idx = 0; idx < slides.length; idx++) {
+            const slideEl = slides[idx];
+            btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Slide ${idx + 1}/${slides.length}...`;
+            await nextFrame();
+
             let s = ppt.addSlide();
             if (bgUrl) s.background = { data: bgUrl }; else s.background = { color: isLightMode ? 'FFFFFF' : '000000' };
 
@@ -1148,9 +1300,9 @@ $('generateBtn').onclick = async () => {
                 s.addText(runs, { x: boxX / dpi, y: yPx / dpi, w: boxW / dpi, h: hPx / dpi, valign: 'top' });
                 yPx += hPx;
             });
-        });
+        }
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V15_Editable.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V16_Editable.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
@@ -1168,7 +1320,7 @@ $('generateExactBtn').onclick = async () => {
     const slides = DATA.filter(s => includeAns || !s.some(el => el.type === 'meta' && el.isAnswer));
     if (!slides.length) return alert('No slides to export.');
 
-    const btn = $('generateExactBtn'); btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Rendering Fonts...';
+    const btn = $('generateExactBtn'); btn.disabled = true; btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Preparing 0/${slides.length}...`;
 
     try {
         const fontFam = $('fontFamily').value;
@@ -1196,7 +1348,11 @@ $('generateExactBtn').onclick = async () => {
         const bgUrl = getBgUrl();
         const bgImgObj = bgUrl ? await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = bgUrl; }) : null;
 
-        for (const slideEl of slides) {
+        for (let idx = 0; idx < slides.length; idx++) {
+            const slideEl = slides[idx];
+            btn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Rendering ${idx + 1}/${slides.length}...`;
+            await nextFrame();
+
             let c = document.createElement('canvas'); c.width = pxW; c.height = pxH;
             let ctx = c.getContext('2d'); ctx.textBaseline = 'top';
 
@@ -1333,7 +1489,7 @@ $('generateExactBtn').onclick = async () => {
             s.addImage({ data: c.toDataURL('image/png'), x: 0, y: 0, w: pxW / dpi, h: pxH / dpi });
         }
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V15_ExactFont.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V16_ExactFont.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
