@@ -3,110 +3,364 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker - Perfect Table & Font Update (V6)</title>
-<!-- Google Fonts (Handwriting & Professional Fonts) -->
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&display=swap" rel="stylesheet">
+<title>Ultimate PPT Maker — V7 (Transparent Table & Modern UI)</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
 
 <style>
-/* --- CSS Variables & Themes --- */
-:root { 
-    --accent: #ffeb3b; --sub-accent: #00e676; --h3-accent: #00bcd4; --bold-color: #ff9800; --btn-blue: #2563eb; 
-    --bg-main: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8;
-    --border: #334155; --input-bg: #0b1220; --slide-bg: #000000;
-    --table-border: #ffffff;
+:root {
+    --accent: #ffeb3b;
+    --sub-accent: #22c55e;
+    --h3-accent: #38bdf8;
+    --bold-color: #fb923c;
+    --btn-blue: #3b82f6;
+    --bg-main: #070b14;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+               radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 40%),
+               #070b14;
+    --card-bg: rgba(17, 24, 39, 0.82);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.18);
+    --input-bg: rgba(9, 13, 24, 0.85);
+    --slide-bg: #000000;
+    --table-border: rgba(255, 255, 255, 0.35);
 }
 
 body.light-mode {
-    --accent: #d97706; --sub-accent: #16a34a; --h3-accent: #0284c7; --bold-color: #dc2626; --btn-blue: #1d4ed8;
-    --bg-main: #f1f5f9; --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569;
-    --border: #cbd5e1; --input-bg: #f8fafc; --slide-bg: #ffffff;
-    --table-border: #94a3b8;
+    --accent: #d97706;
+    --sub-accent: #16a34a;
+    --h3-accent: #0284c7;
+    --bold-color: #dc2626;
+    --btn-blue: #2563eb;
+    --bg-main: #f4f7fb;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 35%),
+               radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08), transparent 40%),
+               #f4f7fb;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: rgba(15, 23, 42, 0.12);
+    --input-bg: #f8fafc;
+    --slide-bg: #ffffff;
+    --table-border: rgba(15, 23, 42, 0.25);
 }
 
-body { font-family: 'Mukta', sans-serif; background: var(--bg-main); color: var(--text-main); margin: 0; padding: 20px; transition: 0.3s; }
+* { box-sizing: border-box; }
 
-/* Desktop Layout */
-.main-wrapper { display: flex; gap: 30px; max-width: 1600px; margin: auto; align-items: flex-start; }
-.left-panel { flex: 0 0 520px; background: var(--card-bg); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
-.right-panel { flex: 1; background: var(--card-bg); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(0,0,0,0.1); min-height: calc(100vh - 40px); }
-@media (max-width: 1050px) { .main-wrapper { flex-direction: column; } .left-panel { position: static; flex: auto; width: 100%; max-height: none; } }
+body {
+    font-family: 'Mukta', 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-grad);
+    color: var(--text-main);
+    margin: 0;
+    padding: 22px;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
 
-.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 15px; }
-.header-row h2 { margin: 0; color: var(--accent); font-size: 1.8em; }
-.theme-btn { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.main-wrapper {
+    display: flex;
+    gap: 24px;
+    max-width: 1640px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
 
-label { color: var(--text-muted); font-weight: 700; margin-top: 15px; display: block; font-size: 1.05em; }
-textarea, input[type="number"], select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-top: 5px; box-sizing: border-box; font-size: 1.05em; }
-textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
-input[type="color"] { width: 100%; height: 35px; padding: 2px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; background: var(--input-bg); }
+.left-panel {
+    flex: 0 0 500px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 22px;
+    max-height: calc(100vh - 44px);
+    overflow-y: auto;
+}
+
+.right-panel {
+    flex: 1;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    min-height: calc(100vh - 44px);
+}
+
+@media (max-width: 1080px) {
+    .main-wrapper { flex-direction: column; }
+    .left-panel { position: static; flex: auto; width: 100%; max-height: none; }
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-wrap { display: flex; flex-direction: column; gap: 2px; }
+.header-row h2 {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Mukta', sans-serif;
+    font-weight: 800;
+    font-size: 1.45em;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--accent), #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand-sub { font-size: 0.78em; color: var(--text-muted); font-weight: 600; }
+
+.theme-btn {
+    background: var(--input-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88em;
+    transition: 0.2s;
+}
+.theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.section-label {
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+textarea, input[type="number"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    margin-top: 4px;
+    font-size: 0.98em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 36px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--input-bg);
+    margin-top: 4px;
+}
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.grid-3 { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px; }
-.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
-.grid-5 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 5px; }
+.grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
-.btn { width: 100%; padding: 10px 5px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1em; transition: 0.2s; color: #fff; text-align: center; }
-.btn:hover { opacity: 0.9; transform: translateY(-2px); }
-.btn-blue { background: #2563eb; } .btn-purple { background: #8b5cf6; } .btn-red { background: #e11d48; } .btn-green { background: #10b981; } .btn-gray { background: #475569; }
-.btn-generate { background: linear-gradient(135deg, #10b981, #059669); font-size: 1.3em; padding: 15px; margin-top: 20px; width: 100%; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+.mini-lbl { display: block; margin-top: 4px; font-size: 0.76em; color: var(--text-muted); font-weight: 700; }
 
-.demo-btn-group { display: flex; gap: 10px; margin-top: 5px; margin-bottom: 5px;}
-.demo-btn-group button { padding: 5px 10px; font-size: 0.9em; width: auto; flex: 1;}
+.btn {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92em;
+    transition: 0.2s;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+.btn-purple { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+.btn-red { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981); }
+.btn-gray { background: rgba(148, 163, 184, 0.16); color: var(--text-main); border-color: var(--border); }
 
-/* Toggle switch */
-.switch-row { display:flex; align-items:center; justify-content:space-between; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-top:15px; }
-.switch-row span { font-weight:700; color:var(--text-main); font-size:0.95em; }
-.switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink:0; }
+.btn-generate {
+    background: linear-gradient(135deg, #0ea5e9, #10b981);
+    font-size: 1.12em;
+    padding: 14px;
+    margin-top: 18px;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28);
+}
+
+.demo-btn-group { display: flex; gap: 8px; margin-bottom: 6px; }
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    gap: 10px;
+}
+.switch-row span { font-weight: 700; font-size: 0.88em; }
+
+.switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
-.slider-round { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #64748b; transition: .3s; border-radius: 24px; }
-.slider-round:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+.slider-round { position: absolute; cursor: pointer; inset: 0; background-color: #64748b; transition: .25s; border-radius: 24px; }
+.slider-round:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; transition: .25s; border-radius: 50%; }
 .switch input:checked + .slider-round { background-color: #10b981; }
 .switch input:checked + .slider-round:before { transform: translateX(22px); }
 
-/* --- Preview Styles --- */
-.preview-list { display: flex; flex-direction: column; gap: 30px; }
-.slide-card { background-color: var(--slide-bg); background-size: cover !important; background-position: center !important; border: 2px solid var(--border); padding: 30px; border-radius: 8px; position: relative; aspect-ratio: 16 / 9; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); overflow: hidden; display: flex; flex-direction: column; }
-.slide-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 0; }
-body.light-mode .slide-card::before { background: rgba(255, 255, 255, 0.85); }
+/* Preview */
+.preview-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+.preview-header h3 { margin: 0; font-size: 1.35em; font-weight: 800; }
+.pill-badge {
+    background: rgba(56, 189, 248, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 700;
+}
+.tip-box {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.88em;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
 
-.slide-content { position: relative; z-index: 1; flex: 1; overflow-y: auto; padding-right: 5px; }
-.slide-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1em; color: var(--text-muted); position: relative; z-index: 2; }
+.preview-list { display: flex; flex-direction: column; gap: 26px; }
 
-/* Reordering & Control Box */
-.el-row { position: relative; margin-bottom: 5px; padding: 5px; border-radius: 8px; border: 1px solid transparent; transition: 0.2s; }
-.el-row:hover { border-color: rgba(150,150,150,0.3); background: rgba(128,128,128,0.15); }
-.el-ctrl { display: none; position: absolute; right: 5px; top: -10px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px; z-index: 10; flex-direction: row; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); align-items: center; }
+.slide-card {
+    background-color: var(--slide-bg);
+    background-size: cover !important;
+    background-position: center !important;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 18px;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.slide-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 0;
+}
+body.light-mode .slide-card::before { background: rgba(255, 255, 255, 0.82); }
+
+.slide-content { position: relative; z-index: 1; flex: 1; overflow-y: auto; padding-right: 6px; }
+.slide-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    padding-bottom: 8px;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 2;
+}
+
+.el-row { position: relative; margin-bottom: 4px; padding: 4px 6px; border-radius: 10px; border: 1px solid transparent; transition: 0.18s; }
+.el-row:hover { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); }
+.el-ctrl {
+    display: none;
+    position: absolute;
+    right: 6px;
+    top: -10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px 6px;
+    z-index: 10;
+    gap: 4px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    align-items: center;
+}
 .el-row:hover .el-ctrl { display: flex; }
-.el-ctrl button, .el-ctrl select { cursor: pointer; background: transparent; border: none; color: var(--text-main); padding: 4px 8px; font-size: 0.9em; transition: 0.2s; }
-.el-ctrl button:hover { background: var(--accent); color: #000; border-radius: 4px; }
-.el-ctrl select { border-left: 1px solid var(--border); margin-left: 5px; outline: none; background: var(--card-bg); color: var(--text-main); }
-.margin-ctrl-grp { display: flex; align-items: center; gap: 3px; border-left: 1px solid var(--border); padding-left: 6px; margin-left: 2px;}
-.margin-ctrl-grp input { width: 36px; padding: 2px 4px; height: 24px; font-size: 0.85em; text-align: center; border-radius: 4px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); margin:0;}
+.el-ctrl button, .el-ctrl select {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    padding: 4px 6px;
+    font-size: 0.85em;
+    border-radius: 6px;
+}
+.el-ctrl button:hover { background: var(--accent); color: #000; }
 
-/* Typography */
-[contenteditable="true"] { outline: none; border: 1px dashed transparent; transition: 0.2s; display: block; font-family: inherit; }
-[contenteditable="true"]:hover { border-color: rgba(150,150,150,0.5); background: rgba(128,128,128,0.1); }
-.p-h1 { font-size: 2.1em; font-weight: bold; margin-bottom: 5px; border-bottom: 2px solid rgba(150,150,150,0.3); padding-bottom: 5px; clear: both; }
-.p-h2 { font-size: 1.5em; font-weight: bold; margin-bottom: 8px; margin-top: 10px; }
-.p-h3 { font-size: 1.3em; font-weight: bold; margin-bottom: 8px; margin-top: 5px; }
-.p-text, .p-li { font-size: 1.1em; margin-bottom: 6px; white-space: pre-wrap; }
-.p-li-sub { font-size: 1.05em; margin-bottom: 6px; white-space: pre-wrap; margin-left: 28px; }
-.p-mcq-q { font-size: 1.4em; font-weight: bold; margin-bottom: 12px; white-space: pre-wrap; }
-.p-mcq-opt { font-size: 1.1em; margin-bottom: 6px; white-space: pre-wrap; padding-left: 20px; }
+[contenteditable="true"] { outline: none; border-radius: 6px; }
+.p-h1 { font-weight: 800; margin-bottom: 6px; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 4px; clear: both; }
+.p-h2 { font-weight: 700; margin: 8px 0 6px; }
+.p-h3 { font-weight: 700; margin: 6px 0 4px; }
+.p-text, .p-li { margin-bottom: 5px; white-space: pre-wrap; }
+.p-li-sub { margin-bottom: 4px; white-space: pre-wrap; margin-left: 28px; }
 
-/* Table Preview with White Outline */
-th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; } 
-.preview-table-wrap { width: 100%; margin: 15px 0 15px 0; overflow: hidden; }
-.preview-table { width: 100%; border-collapse: collapse; font-size: 1.05em; background-color: #ffffff; font-family: inherit; border: 2px solid var(--table-border); }
-.preview-table th, .preview-table td { padding: 10px 15px; text-align: left; border: 1px solid #cbd5e1; color: #000000; font-family: inherit; } 
-.preview-table th { font-weight: bold; border-bottom: 2px solid var(--table-border); }
-.preview-table tr:nth-child(even) td { background-color: #f1f5f9; color: #000000 !important; }
-.preview-table tr:nth-child(odd) td { background-color: #ffffff; color: #000000 !important; }
+/* Transparent Table Preview */
+th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
+.preview-table-wrap { width: 100%; margin: 12px 0; overflow-x: auto; }
+.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent !important;
+    border: 1.5px solid var(--table-border);
+}
+.preview-table th, .preview-table td {
+    padding: 9px 14px;
+    text-align: left;
+    border: 1px solid var(--table-border);
+    background: transparent !important;
+}
+.preview-table th {
+    font-weight: 800;
+    border-bottom: 2px solid var(--table-border);
+}
 
-/* Image Style inside Slide */
-.preview-img { max-width: 100%; border-radius: 8px; border: 2px solid var(--border); object-fit: contain; }
+.preview-img { max-width: 100%; border-radius: 10px; border: 1.5px solid var(--border); object-fit: contain; }
 .clearfix::after { content: ""; clear: both; display: table; }
 </style>
 </head>
@@ -115,97 +369,105 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
 <div class="main-wrapper">
     <div class="left-panel">
         <div class="header-row">
-            <h2>🎓 PPT Studio Pro (V6)</h2>
-            <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+            <div class="brand-wrap">
+                <h2>PPT Studio Pro V7</h2>
+                <span class="brand-sub">Transparent Tables • Zero Overlap • 2027 UI</span>
+            </div>
+            <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
 
-        <label style="margin-top: 0;">Data Input (HTML / Auto-Split / JSON)</label>
+        <div class="section-label"><span>Data Input (HTML / JSON)</span></div>
         <div class="demo-btn-group">
-            <button id="demoHtmlBtn" class="btn btn-gray"><i class="fa fa-code"></i> Copy Demo HTML</button>
-            <button id="demoJsonBtn" class="btn btn-gray"><i class="fa fa-brackets-curly"></i> Copy Demo JSON</button>
+            <button id="demoHtmlBtn" class="btn btn-gray"><i class="fa fa-code"></i> Demo HTML</button>
+            <button id="demoJsonBtn" class="btn btn-gray"><i class="fa fa-brackets-curly"></i> Demo JSON</button>
         </div>
-        <textarea id="htmlArea" rows="4" placeholder='Paste HTML Notes, MCQ JSON, or normal text.'></textarea>
-        
+        <textarea id="htmlArea" rows="4" placeholder="Paste HTML notes, MCQ JSON, or plain text..."></textarea>
+
         <div class="grid-3" style="margin-top: 10px;">
-            <button id="importBtn" class="btn btn-blue">📥 Import HTML</button>
-            <button id="importJsonBtn" class="btn btn-purple">🧩 Import JSON</button>
-            <button id="addSlideBtn" class="btn btn-green"><i class="fa fa-plus"></i> Add Slide</button>
+            <button id="importBtn" class="btn btn-blue"><i class="fa fa-file-import"></i> Import HTML</button>
+            <button id="importJsonBtn" class="btn btn-purple"><i class="fa fa-layer-group"></i> Import JSON</button>
+            <button id="addSlideBtn" class="btn btn-green"><i class="fa fa-plus"></i> Slide</button>
         </div>
         <div class="grid-2" style="margin-top: 8px;">
-            <button id="copyCodeBtn" class="btn btn-purple"><i class="fa fa-copy"></i> Copy Data</button>
+            <button id="copyCodeBtn" class="btn btn-gray"><i class="fa fa-copy"></i> Copy JSON</button>
             <button id="clearBtn" class="btn btn-red"><i class="fa fa-trash"></i> Clear All</button>
         </div>
 
         <div class="switch-row">
-            <span>✅ उत्तर स्लाइड डाउनलोड में शामिल करें (Show Answer Slides)</span>
+            <span>उत्तर स्लाइड डाउनलोड में शामिल करें</span>
             <label class="switch">
                 <input type="checkbox" id="includeAnswerToggle" checked>
                 <span class="slider-round"></span>
             </label>
         </div>
 
-        <label>Typography & Spacing (Custom Fonts)</label>
+        <div class="section-label"><span>Typography</span></div>
         <div class="grid-3">
             <div>
-                <label style="margin-top:5px; font-size:0.9em;">Font Style</label>
+                <span class="mini-lbl">Font Family</span>
                 <select id="fontFamily">
-                    <option value="Mukta" selected>Mukta (Standard)</option>
-                    <option value="Hind">Hind (Professional)</option>
-                    <option value="Sura">Sura (Classic Book)</option>
-                    <option value="Kalam">Kalam (Handwriting)</option>
-                    <option value="Amita">Amita (Calligraphy)</option>
-                    <option value="Tillana">Tillana (Casual Pen)</option>
-                    <option value="Yatra One">Yatra One (Brush Script)</option>
+                    <option value="Mukta" selected>Mukta</option>
+                    <option value="Hind">Hind</option>
+                    <option value="Sura">Sura</option>
+                    <option value="Kalam">Kalam</option>
+                    <option value="Amita">Amita</option>
+                    <option value="Tillana">Tillana</option>
+                    <option value="Yatra One">Yatra One</option>
                 </select>
             </div>
             <div>
-                <label style="margin-top:5px; font-size:0.9em;">Base Size</label>
+                <span class="mini-lbl">Base Size</span>
                 <input type="number" id="baseFontSize" value="28">
             </div>
             <div>
-                <label style="margin-top:5px; font-size:0.9em;">Line Gap</label>
-                <input type="number" id="lineSpacing" value="1.2" step="0.1">
+                <span class="mini-lbl">Line Gap</span>
+                <input type="number" id="lineSpacing" value="1.25" step="0.05">
             </div>
         </div>
 
-        <label>Text Customization</label>
+        <div class="section-label"><span>Text Colors</span></div>
         <div class="grid-5">
-            <div><label style="margin-top:5px; font-size:0.8em;">H1</label><input type="color" id="h1Color" value="#ffeb3b"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">H2</label><input type="color" id="h2Color" value="#00e676"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">H3</label><input type="color" id="h3Color" value="#00bcd4"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;"><b>Bold</b></label><input type="color" id="boldColor" value="#ff9800"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">Normal</label><input type="color" id="optColor" value="#ffffff"></div>
-        </div>
-        
-        <label>Table Theme & Spacing (Updated)</label>
-        <div class="grid-4">
-            <div><label style="margin-top:0px; font-size:0.8em;">Header BG</label><input type="color" id="thBgColor" value="#2c3e50"></div>
-            <div><label style="margin-top:0px; font-size:0.8em;">Header Text</label><input type="color" id="thTextColor" value="#ffeb3b"></div>
-            <div><label style="margin-top:0px; font-size:0.8em;">Outline</label><input type="color" id="tableBorderColor" value="#ffffff"></div>
-            <div><label style="margin-top:0px; font-size:0.8em;">Bottom Gap</label><input type="number" id="tableBottomGap" value="18" title="टेबल के नीचे टेक्स्ट की दूरी (px)"></div>
+            <div><span class="mini-lbl">H1</span><input type="color" id="h1Color" value="#ffeb3b"></div>
+            <div><span class="mini-lbl">H2</span><input type="color" id="h2Color" value="#22c55e"></div>
+            <div><span class="mini-lbl">H3</span><input type="color" id="h3Color" value="#38bdf8"></div>
+            <div><span class="mini-lbl">Bold</span><input type="color" id="boldColor" value="#fb923c"></div>
+            <div><span class="mini-lbl">Normal</span><input type="color" id="optColor" value="#ffffff"></div>
         </div>
 
-        <label>Slide Margins (px)</label>
+        <div class="section-label"><span>Table Style (No Background)</span></div>
         <div class="grid-4">
-            <div><label style="margin-top:5px; font-size:0.8em;">Top</label><input type="number" id="topM" value="90"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">Bottom</label><input type="number" id="bottomM" value="70"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">Left</label><input type="number" id="leftM" value="60"></div>
-            <div><label style="margin-top:5px; font-size:0.8em;">Right</label><input type="number" id="rightM" value="60"></div>
+            <div><span class="mini-lbl">Header Text</span><input type="color" id="thTextColor" value="#ffeb3b"></div>
+            <div><span class="mini-lbl">Cell Text</span><input type="color" id="tdTextColor" value="#ffffff"></div>
+            <div><span class="mini-lbl">Outline</span><input type="color" id="tableBorderColor" value="#ffffff"></div>
+            <div><span class="mini-lbl">Bottom Gap</span><input type="number" id="tableBottomGap" value="24" min="0" max="120"></div>
         </div>
 
-        <label>Master Background Setup</label>
-        <select id="bgSelect" style="margin-bottom: 10px;">
-            <option value="none" selected>No Background (Solid Color)</option>
+        <div class="section-label"><span>Slide Margins (px)</span></div>
+        <div class="grid-4">
+            <div><span class="mini-lbl">Top</span><input type="number" id="topM" value="80"></div>
+            <div><span class="mini-lbl">Bottom</span><input type="number" id="bottomM" value="70"></div>
+            <div><span class="mini-lbl">Left</span><input type="number" id="leftM" value="60"></div>
+            <div><span class="mini-lbl">Right</span><input type="number" id="rightM" value="60"></div>
+        </div>
+
+        <div class="section-label"><span>Background</span></div>
+        <select id="bgSelect">
+            <option value="none" selected>Solid Theme Background (No Image)</option>
             <option value="custom">Upload Custom Background...</option>
         </select>
-        <input type="file" id="bgImgUpload" accept="image/*" style="display:none;">
+        <input type="file" id="bgImgUpload" accept="image/*" style="display:none; margin-top:8px;">
 
-        <button id="generateBtn" class="btn btn-generate">💾 Generate PPTX File</button>
+        <button id="generateBtn" class="btn btn-generate"><i class="fa fa-download"></i> Generate PPTX File</button>
     </div>
 
     <div class="right-panel">
-        <h3 style="margin-top:0; color:var(--text-main); font-size:1.6em; border-bottom:1px solid var(--border); padding-bottom:10px;">👁️ Live Slide Previews (<span id="slideCountBadge">0 Slides</span>)</h3>
-        <p style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 15px;">💡 <b>Tip:</b> Table में अब <b>White Outline</b>, <b>Exact Font & Header BG</b> और <b>Auto Height Calculation</b> जोड़ा गया है ताकि टेबल के नीचे का टेक्स्ट कभी टेबल के ऊपर न चढ़े।</p>
+        <div class="preview-header">
+            <h3>Live Slide Previews</h3>
+            <span id="slideCountBadge" class="pill-badge">0 Slides</span>
+        </div>
+        <div class="tip-box">
+            <b>V7 Updates:</b> Table का Header और Cell Background अब <b>Transparent</b> है। Default Text रंग <b>Yellow (Header)</b> और <b>White (Cells)</b> हैं (आप ऊपर से बदल सकते हैं)। Overlap रोकने के लिए PPTX में <b>Canvas Text Overlay</b> के बजाय <b>Native PPTX Text + Exact Measured Table Height</b> का इस्तेमाल किया गया है।
+        </div>
         <div id="preview" class="preview-list"></div>
     </div>
 </div>
@@ -216,88 +478,95 @@ let DATA = [];
 let isLightMode = false;
 let customBgDataUrl = null;
 
-$('fontFamily').addEventListener('change', (e) => {
-    document.body.style.fontFamily = `'${e.target.value}', sans-serif`;
+const getBgUrl = () => ($('bgSelect').value === 'custom' ? customBgDataUrl : null);
+
+function applyTablePreviewColors() {
+    document.documentElement.style.setProperty('--table-border', $('tableBorderColor').value);
+}
+
+$('fontFamily').addEventListener('change', e => {
+    document.body.style.fontFamily = `'${e.target.value}', 'Plus Jakarta Sans', sans-serif`;
     renderPreview(); saveState();
 });
 
-['lineSpacing', 'baseFontSize', 'tableBottomGap', 'tableBorderColor'].forEach(id => {
-    $(id).addEventListener('input', () => { renderPreview(); saveState(); });
+['lineSpacing', 'baseFontSize', 'tableBottomGap', 'tableBorderColor', 'thTextColor', 'tdTextColor', 'h1Color', 'h2Color', 'h3Color', 'boldColor', 'optColor', 'topM', 'bottomM', 'leftM', 'rightM'].forEach(id => {
+    $(id).addEventListener('input', () => { applyTablePreviewColors(); renderPreview(); saveState(); });
 });
-$('includeAnswerToggle').addEventListener('change', () => { saveState(); });
 
-function getBgUrl() { let val = $('bgSelect').value; return val === 'custom' ? customBgDataUrl : null; }
+$('includeAnswerToggle').addEventListener('change', saveState);
 
 $('themeToggle').onclick = () => {
     isLightMode = !isLightMode;
     document.body.classList.toggle('light-mode', isLightMode);
-    $('themeToggle').innerText = isLightMode ? "☀️ Light Mode" : "🌙 Dark Mode";
-    
-    if(isLightMode) {
-        if($('optColor').value === "#ffffff") $('optColor').value = "#000000";
+    $('themeToggle').innerText = isLightMode ? '☀️ Light' : '🌙 Dark';
+    if (isLightMode) {
+        if ($('optColor').value === '#ffffff') $('optColor').value = '#0f172a';
+        if ($('tdTextColor').value === '#ffffff') $('tdTextColor').value = '#0f172a';
+        if ($('tableBorderColor').value === '#ffffff') $('tableBorderColor').value = '#334155';
     } else {
-        if($('optColor').value === "#000000") $('optColor').value = "#ffffff";
+        if ($('optColor').value === '#0f172a') $('optColor').value = '#ffffff';
+        if ($('tdTextColor').value === '#0f172a') $('tdTextColor').value = '#ffffff';
+        if ($('tableBorderColor').value === '#334155') $('tableBorderColor').value = '#ffffff';
     }
+    applyTablePreviewColors();
+    renderPreview();
+    saveState();
+};
+
+$('bgSelect').onchange = e => {
+    $('bgImgUpload').style.display = e.target.value === 'custom' ? 'block' : 'none';
     renderPreview(); saveState();
 };
 
-$('bgSelect').onchange = (e) => { $('bgImgUpload').style.display = e.target.value === 'custom' ? 'block' : 'none'; renderPreview(); saveState(); };
-
-$('bgImgUpload').onchange = (e) => {
-    const file = e.target.files[0]; if (!file) return;
+$('bgImgUpload').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
     const reader = new FileReader();
-    reader.onload = (event) => {
+    reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-            const canvas = document.createElement("canvas"); canvas.width = 1300; canvas.height = 710;
-            const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, 1300, 710);
-            customBgDataUrl = canvas.toDataURL("image/jpeg", 0.7); 
+            const canvas = document.createElement('canvas');
+            canvas.width = 1300; canvas.height = 710;
+            canvas.getContext('2d').drawImage(img, 0, 0, 1300, 710);
+            customBgDataUrl = canvas.toDataURL('image/jpeg', 0.78);
             renderPreview(); saveState();
         };
-        img.src = event.target.result;
+        img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
 };
 
-$('demoHtmlBtn').onclick = () => {
-    const demoHtml = `<h1>PPT Studio Pro — सम्पूर्ण डेमो (H1 शीर्षक)</h1>
-<p>यह एक <b>H1</b> के बाद वाला सामान्य पैराग्राफ है। <b>बोल्ड टेक्स्ट</b> ऐसे दिखेगा।</p>
-
-<h2>टेबल / मिलान (Matching) प्रकार का डेमो</h2>
+const DEMO_HTML = `<h1>राजस्थान का इतिहास — प्रमुख युद्ध</h1>
+<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे।</p>
+<h2>मिलान एवं तुलनात्मक तालिका</h2>
 <table>
-    <tr><th>सूची-I (लोक देवता)</th><th>सूची-II (मुख्य स्थल)</th></tr>
-    <tr><td>(i) पाबूजी</td><td>(a) कोलू (फलोदी)</td></tr>
-    <tr><td>(ii) गोगाजी</td><td>(b) गोगामेड़ी</td></tr>
-    <tr><td>(iii) रामदेवजी</td><td>(c) रुणेचा</td></tr>
-    <tr><td>(iv) तेजाजी</td><td>(d) परबतसर</td></tr>
+  <tr><th>क्र.सं.</th><th>युद्ध का नाम</th><th>वर्ष</th><th>विजेता</th></tr>
+  <tr><td>1</td><td>तराइन का प्रथम युद्ध</td><td>1191 ई.</td><td>पृथ्वीराज चौहान</td></tr>
+  <tr><td>2</td><td>खानवा का युद्ध</td><td>1527 ई.</td><td>बाबर</td></tr>
+  <tr><td>3</td><td>गिरी सुमेल का युद्ध</td><td>1544 ई.</td><td>शेरशाह सूरी</td></tr>
 </table>
-<p>टेबल के बाद भी टेक्स्ट जोड़ा जा सकता है — अब यह बिल्कुल सही दूरी पर दिखेगा और टेबल पर नहीं चढ़ेगा।</p>`;
-    navigator.clipboard.writeText(demoHtml).then(() => { $('htmlArea').value = demoHtml; alert("Demo HTML pasted!"); });
-};
+<p><b>नोट:</b> टेबल के नीचे का यह टेक्स्ट अब बिना बैकग्राउंड वाली टेबल के नीचे सही दूरी पर दिखेगा।</p>`;
 
-$('demoJsonBtn').onclick = () => {
-    const demoJson = `[
+const DEMO_JSON = `[
   {
     "module": "राजस्थान की कला एवं संस्कृति",
-    "question": "राजस्थान के लोक देवताओं और उनके मुख्य पूजा स्थल का सही मिलान करें:<br><table><tr><th>सूची-I (लोक देवता)</th><th>सूची-II (मुख्य स्थल)</th></tr><tr><td>(i) पाबूजी</td><td>(a) गोगामेड़ी</td></tr><tr><td>(ii) गोगाजी</td><td>(b) रुणेचा</td></tr><tr><td>(iii) रामदेवजी</td><td>(c) कोलू (फलोदी)</td></tr><tr><td>(iv) तेजाजी</td><td>(d) परबतसर</td></tr></table><br>सही कूट का चयन करें:",
-    "option": [
-      "(A) i-c, ii-a, iii-b, iv-d",
-      "(B) i-c, ii-a, iii-d, iv-b",
-      "(C) i-a, ii-c, iii-b, iv-d",
-      "(D) i-d, ii-b, iii-c, iv-a"
-    ],
+    "question": "लोक देवताओं और उनके मुख्य स्थल का मिलान करें:<br><table><tr><th>सूची-I</th><th>सूची-II</th></tr><tr><td>(i) पाबूजी</td><td>(a) गोगामेड़ी</td></tr><tr><td>(ii) गोगाजी</td><td>(b) रुणेचा</td></tr><tr><td>(iii) रामदेवजी</td><td>(c) कोलू (फलोदी)</td></tr></table>",
+    "option": ["(A) i-c, ii-a, iii-b", "(B) i-a, ii-b, iii-c", "(C) i-b, ii-c, iii-a", "(D) i-c, ii-b, iii-a"],
     "answer": "A",
-    "solution": "<b>सही मिलान इस प्रकार है:</b><br><table><tr><th>लोक देवता</th><th>मुख्य स्थल</th></tr><tr><td>(i) पाबूजी</td><td>(c) कोलू (फलोदी)</td></tr><tr><td>(ii) गोगाजी</td><td>(a) गोगामेड़ी</td></tr><tr><td>(iii) रामदेवजी</td><td>(b) रुणेचा</td></tr><tr><td>(iv) तेजाजी</td><td>(d) परबतसर</td></tr></table><br>➭ <b>पाबूजी:</b> इन्हें ऊंटों का देवता माना जाता है।"
+    "solution": "<b>सही मिलान:</b><br><table><tr><th>देवता</th><th>स्थल</th></tr><tr><td>पाबूजी</td><td>कोलू</td></tr><tr><td>गोगाजी</td><td>गोगामेड़ी</td></tr></table>"
   }
 ]`;
-    navigator.clipboard.writeText(demoJson).then(() => { $('htmlArea').value = demoJson; alert("Demo JSON pasted!"); });
-};
+
+$('demoHtmlBtn').onclick = () => { $('htmlArea').value = DEMO_HTML; };
+$('demoJsonBtn').onclick = () => { $('htmlArea').value = DEMO_JSON; };
 
 function cleanHtmlForCanvas(htmlStr) {
-    let str = htmlStr.replace(/<br\s*[\/]?>/gi, '\n');
-    str = str.replace(/<strong[^>]*>/gi, '<b>').replace(/<\/strong>/gi, '</b>').replace(/<b\s[^>]*>/gi, '<b>');
-    str = str.replace(/<\/?(?!(b)\b)[a-z](?:[^>"']|"[^"]*"|'[^']*')*>/gi, '');
-    const txt = document.createElement("textarea"); txt.innerHTML = str;
+    let str = htmlStr.replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<strong[^>]*>/gi, '<b>').replace(/<\/strong>/gi, '</b>')
+        .replace(/<b\s[^>]*>/gi, '<b>')
+        .replace(/<\/?(?!(b)\b)[a-z](?:[^>"']|"[^"]*"|'[^']*')*>/gi, '');
+    const txt = document.createElement('textarea');
+    txt.innerHTML = str;
     return txt.value.trim();
 }
 
@@ -311,15 +580,16 @@ function normListItem(it) {
 }
 
 function extractListItems(listEl) {
-    let items = [];
+    const items = [];
     Array.from(listEl.children).forEach(li => {
         if (li.tagName !== 'LI') return;
         const nested = li.querySelector('ul, ol');
-        let mainText, subItems = [];
+        let mainText = '';
+        const subItems = [];
         if (nested) {
             const clone = li.cloneNode(true);
-            const nestedInClone = clone.querySelector('ul, ol');
-            if (nestedInClone) nestedInClone.remove();
+            const n = clone.querySelector('ul, ol');
+            if (n) n.remove();
             mainText = cleanHtmlForCanvas(clone.innerHTML);
             Array.from(nested.children).forEach(subLi => {
                 if (subLi.tagName === 'LI') subItems.push(cleanHtmlForCanvas(subLi.innerHTML));
@@ -333,43 +603,44 @@ function extractListItems(listEl) {
 }
 
 function parseRichContent(raw) {
-    let elements = [];
+    const elements = [];
     if (!raw) return elements;
     const tableRe = /<table[\s\S]*?<\/table>/gi;
-    let lastIndex = 0, m, segments = [];
+    let last = 0, m;
+    const segments = [];
     while ((m = tableRe.exec(raw)) !== null) {
-        if (m.index > lastIndex) segments.push({ type: 'text', content: raw.slice(lastIndex, m.index) });
+        if (m.index > last) segments.push({ type: 'text', content: raw.slice(last, m.index) });
         segments.push({ type: 'table', content: m[0] });
-        lastIndex = tableRe.lastIndex;
+        last = tableRe.lastIndex;
     }
-    if (lastIndex < raw.length) segments.push({ type: 'text', content: raw.slice(lastIndex) });
+    if (last < raw.length) segments.push({ type: 'text', content: raw.slice(last) });
 
     segments.forEach(seg => {
         if (seg.type === 'table') {
-            const tdoc = new DOMParser().parseFromString(seg.content, 'text/html');
-            let rows = [];
-            tdoc.querySelectorAll('tr').forEach(tr => {
-                let cells = [];
+            const doc = new DOMParser().parseFromString(seg.content, 'text/html');
+            const rows = [];
+            doc.querySelectorAll('tr').forEach(tr => {
+                const cells = [];
                 tr.querySelectorAll('th, td').forEach(td => cells.push(cleanHtmlForCanvas(td.innerHTML)));
-                if (cells.length > 0) rows.push(cells);
+                if (cells.length) rows.push(cells);
             });
-            if (rows.length > 0) elements.push({ type: 'table', rows: rows });
+            if (rows.length) elements.push({ type: 'table', rows });
         } else {
-            let txt = seg.content.trim(); if (!txt) return;
+            const txt = seg.content.trim();
+            if (!txt) return;
             if (/<ul[\s>]|<ol[\s>]/i.test(txt)) {
-                const wdoc = new DOMParser().parseFromString('<div>' + txt + '</div>', 'text/html');
-                const root = wdoc.body.firstChild;
-                Array.from(root.childNodes).forEach(node => {
+                const doc = new DOMParser().parseFromString('<div>' + txt + '</div>', 'text/html');
+                Array.from(doc.body.firstChild.childNodes).forEach(node => {
                     if (node.nodeType === 1 && (node.tagName === 'UL' || node.tagName === 'OL')) {
-                        let items = extractListItems(node);
-                        if (items.length > 0) elements.push({ type: 'ul', items: items });
+                        const items = extractListItems(node);
+                        if (items.length) elements.push({ type: 'ul', items });
                     } else {
-                        let t = cleanHtmlForCanvas(node.nodeType === 1 ? node.outerHTML : (node.textContent || ''));
+                        const t = cleanHtmlForCanvas(node.nodeType === 1 ? node.outerHTML : (node.textContent || ''));
                         if (t) elements.push({ type: 'p', text: t });
                     }
                 });
             } else {
-                let t = cleanHtmlForCanvas(txt);
+                const t = cleanHtmlForCanvas(txt);
                 if (t) elements.push({ type: 'p', text: t });
             }
         }
@@ -377,537 +648,444 @@ function parseRichContent(raw) {
     return elements;
 }
 
-$('addSlideBtn').onclick = () => { DATA.push([{ type: 'h2', text: `Slide Title` }, { type: 'p', text: 'टेक्स्ट यहाँ लिखें...' }]); renderPreview(); saveState(); };
-$('copyCodeBtn').onclick = () => navigator.clipboard.writeText(JSON.stringify(DATA, null, 2)).then(() => alert("Copied!"));
+$('addSlideBtn').onclick = () => {
+    DATA.push([{ type: 'h2', text: 'Slide Title' }, { type: 'p', text: 'टेक्स्ट यहाँ लिखें...' }]);
+    renderPreview(); saveState();
+};
+$('copyCodeBtn').onclick = () => navigator.clipboard.writeText(JSON.stringify(DATA, null, 2)).then(() => alert('Copied!'));
 
-$('importBtn').onclick = () => { 
-    let rawHtml = $('htmlArea').value.trim(); if(!rawHtml) return alert("Paste HTML!");
-    let slidesData = []; let currentSlide = [];
-    const parser = new DOMParser(); const doc = parser.parseFromString(rawHtml, 'text/html');
+$('importBtn').onclick = () => {
+    const rawHtml = $('htmlArea').value.trim();
+    if (!rawHtml) return alert('Paste HTML!');
+    const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+    const slides = [];
+    let cur = [];
     Array.from(doc.body.children).forEach(el => {
         if (el.tagName === 'H1' || el.tagName === 'H2') {
-            if (currentSlide.length > 0) slidesData.push(currentSlide);
-            currentSlide = [{ type: el.tagName.toLowerCase(), text: cleanHtmlForCanvas(el.innerHTML) }];
-        } 
-        else if (el.tagName === 'H3') currentSlide.push({ type: 'h3', text: cleanHtmlForCanvas(el.innerHTML) });
-        else if (el.tagName === 'P') { let t = cleanHtmlForCanvas(el.innerHTML); if(t) currentSlide.push({ type: 'p', text: t }); } 
-        else if (el.tagName === 'UL' || el.tagName === 'OL') {
-            let items = extractListItems(el);
-            if(items.length > 0) currentSlide.push({ type: 'ul', items: items });
-        }
-        else if (el.tagName === 'TABLE') {
-            let rows = [];
+            if (cur.length) slides.push(cur);
+            cur = [{ type: el.tagName.toLowerCase(), text: cleanHtmlForCanvas(el.innerHTML) }];
+        } else if (el.tagName === 'H3') {
+            cur.push({ type: 'h3', text: cleanHtmlForCanvas(el.innerHTML) });
+        } else if (el.tagName === 'P') {
+            const t = cleanHtmlForCanvas(el.innerHTML);
+            if (t) cur.push({ type: 'p', text: t });
+        } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+            const items = extractListItems(el);
+            if (items.length) cur.push({ type: 'ul', items });
+        } else if (el.tagName === 'TABLE') {
+            const rows = [];
             Array.from(el.querySelectorAll('tr')).forEach(tr => {
-                let cells = [];
+                const cells = [];
                 Array.from(tr.querySelectorAll('th, td')).forEach(td => cells.push(cleanHtmlForCanvas(td.innerHTML)));
-                if(cells.length > 0) rows.push(cells);
+                if (cells.length) rows.push(cells);
             });
-            if(rows.length > 0) currentSlide.push({ type: 'table', rows: rows });
+            if (rows.length) cur.push({ type: 'table', rows });
         }
     });
-    if (currentSlide.length > 0) slidesData.push(currentSlide);
-    DATA = slidesData.length === 0 ? [[{ type: 'p', text: cleanHtmlForCanvas(rawHtml) }]] : slidesData;
+    if (cur.length) slides.push(cur);
+    DATA = slides.length ? slides : [[{ type: 'p', text: cleanHtmlForCanvas(rawHtml) }]];
     renderPreview(); saveState();
 };
 
 $('importJsonBtn').onclick = () => {
-    let rawJson = $('htmlArea').value.trim(); if(!rawJson) return alert("Paste JSON!");
+    const rawJson = $('htmlArea').value.trim();
+    if (!rawJson) return alert('Paste JSON!');
     try {
-        let jsonArr = JSON.parse(rawJson); let slidesData = []; const alphabet = ['A', 'B', 'C', 'D', 'E'];
-        jsonArr.forEach((item, index) => {
-            let currentSlide = [];
+        const arr = JSON.parse(rawJson);
+        const slides = [];
+        const alpha = ['A', 'B', 'C', 'D', 'E'];
+        arr.forEach((item, idx) => {
+            const s = [];
             if (item.question) {
-                let qParts = parseRichContent(item.question); let qPrefixed = false;
-                qParts.forEach(el => {
+                let prefixed = false;
+                parseRichContent(item.question).forEach(el => {
                     if (el.type === 'p') {
-                        let text = qPrefixed ? el.text : (`Q${index + 1}. ` + el.text); qPrefixed = true;
-                        currentSlide.push({ type: 'mcq-q', text: text });
-                    } else { currentSlide.push(el); }
+                        s.push({ type: 'mcq-q', text: prefixed ? el.text : `Q${idx + 1}. ${el.text}` });
+                        prefixed = true;
+                    } else s.push(el);
                 });
-                if (!qPrefixed) currentSlide.push({ type: 'mcq-q', text: `Q${index + 1}.` });
+                if (!prefixed) s.push({ type: 'mcq-q', text: `Q${idx + 1}.` });
             }
-            if (item.table && item.table.rows && item.table.rows.length > 0) {
-                let rows = item.table.headers && item.table.headers.length > 0 ? [item.table.headers, ...item.table.rows] : item.table.rows;
-                currentSlide.push({ type: 'table', rows: rows });
-            }
-            let opts = item.option || item.options || [];
+            const opts = item.option || item.options || [];
             opts.forEach((optText, i) => {
-                let cleaned = cleanHtmlForCanvas(optText);
-                let alreadyLabeled = /^\(?[A-Ea-e][\)\.]/.test(cleaned.trim());
-                let label = (!alreadyLabeled && alphabet[i]) ? alphabet[i] + ") " : "";
-                currentSlide.push({ type: 'mcq-opt', text: label + cleaned });
+                const cleaned = cleanHtmlForCanvas(optText);
+                const labeled = /^\(?[A-Ea-e][\)\.]/.test(cleaned.trim());
+                s.push({ type: 'mcq-opt', text: (!labeled && alpha[i] ? `${alpha[i]}) ` : '') + cleaned });
             });
-            if(item.solution || item.explanation) {
-                slidesData.push(currentSlide);
-                let expSlide = [
+            slides.push(s);
+            if (item.solution || item.explanation) {
+                const exp = [
                     { type: 'meta', isAnswer: true },
-                    { type: 'h3', text: `Q${index + 1}. Solution / Answer` },
+                    { type: 'h3', text: `Q${idx + 1}. Solution / Answer` },
                     { type: 'p', text: `Correct Answer: ${item.answer || 'N/A'}` }
                 ];
-                let expRawHtml = item.solution || item.explanation;
-                let solParts = parseRichContent(expRawHtml);
-                if (solParts.length > 0) solParts.forEach(el => expSlide.push(el));
-                else expSlide.push({ type: 'p', text: cleanHtmlForCanvas(expRawHtml) });
-                slidesData.push(expSlide);
-            } else { slidesData.push(currentSlide); }
+                const parts = parseRichContent(item.solution || item.explanation);
+                if (parts.length) parts.forEach(p => exp.push(p));
+                else exp.push({ type: 'p', text: cleanHtmlForCanvas(item.solution || item.explanation) });
+                slides.push(exp);
+            }
         });
-        if(slidesData.length === 0) return alert("No valid JSON found.");
-        DATA = slidesData; renderPreview(); saveState();
-    } catch (e) { alert("Invalid JSON Format! " + e.message); }
+        DATA = slides;
+        renderPreview(); saveState();
+    } catch (e) { alert('Invalid JSON: ' + e.message); }
 };
 
-$('clearBtn').onclick = () => { if(confirm("Clear all data?")) { DATA = []; $('htmlArea').value = ""; localStorage.removeItem('pptStateProV6'); renderPreview(); } };
+$('clearBtn').onclick = () => {
+    if (confirm('Clear all data?')) {
+        DATA = []; $('htmlArea').value = '';
+        localStorage.removeItem('pptStateProV7');
+        renderPreview();
+    }
+};
 
 function saveState() {
-    const state = {
-        data: DATA, margins: { t: $('topM').value, b:$('bottomM').value, l: $('leftM').value, r:$('rightM').value },
-        fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line:$('lineSpacing').value },
-        colors: { h1: $('h1Color').value, h2: $('h2Color').value, h3:$('h3Color').value, bold: $('boldColor').value, opt:$('optColor').value, thBg: $('thBgColor').value, thTxt:$('thTextColor').value, tBorder: $('tableBorderColor').value },
+    localStorage.setItem('pptStateProV7', JSON.stringify({
+        data: DATA,
+        margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
+        fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
+        colors: {
+            h1: $('h1Color').value, h2: $('h2Color').value, h3: $('h3Color').value,
+            bold: $('boldColor').value, opt: $('optColor').value,
+            thTxt: $('thTextColor').value, tdTxt: $('tdTextColor').value, tBorder: $('tableBorderColor').value
+        },
         tableGap: $('tableBottomGap').value,
-        bg: $('bgSelect').value, theme: isLightMode, customBg: customBgDataUrl, htmlBox:$('htmlArea').value,
-        includeAnswer: $('includeAnswerToggle').checked
-    };
-    localStorage.setItem('pptStateProV6', JSON.stringify(state));
+        bg: $('bgSelect').value, theme: isLightMode, customBg: customBgDataUrl,
+        htmlBox: $('htmlArea').value, includeAnswer: $('includeAnswerToggle').checked
+    }));
 }
 
 function loadState() {
-    const saved = localStorage.getItem('pptStateProV6');
-    if(saved) {
-        const state = JSON.parse(saved); DATA = state.data || []; $('htmlArea').value = state.htmlBox || "";
-        $('topM').value = state.margins.t; $('bottomM').value = state.margins.b; $('leftM').value = state.margins.l; $('rightM').value = state.margins.r;
-        if(state.fonts) { $('fontFamily').value = state.fonts.fam; $('baseFontSize').value = state.fonts.size; $('lineSpacing').value = state.fonts.line; document.body.style.fontFamily = `'${state.fonts.fam}', sans-serif`; }
-        $('h1Color').value = state.colors.h1; $('h2Color').value = state.colors.h2; $('optColor').value = state.colors.opt; $('boldColor').value = state.colors.bold;
-        if(state.colors.thBg) $('thBgColor').value = state.colors.thBg;
-        if(state.colors.thTxt) $('thTextColor').value = state.colors.thTxt;
-        if(state.colors.tBorder) $('tableBorderColor').value = state.colors.tBorder;
-        if(state.tableGap !== undefined) $('tableBottomGap').value = state.tableGap;
-
-        $('bgSelect').value = state.bg; customBgDataUrl = state.customBg || null;
-        if(state.bg === 'custom') $('bgImgUpload').style.display = 'block';
-        isLightMode = state.theme || false; if(isLightMode) { document.body.classList.add('light-mode'); $('themeToggle').innerText = "☀️ Light Mode"; }
-        $('includeAnswerToggle').checked = state.includeAnswer !== undefined ? state.includeAnswer : true;
-        DATA.forEach(slide => slide.forEach(el => { if (el.type === 'ul' && el.items) el.items = el.items.map(normListItem); }));
+    const raw = localStorage.getItem('pptStateProV7');
+    if (raw) {
+        const st = JSON.parse(raw);
+        DATA = st.data || [];
+        $('htmlArea').value = st.htmlBox || '';
+        if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
+        if (st.fonts) { $('fontFamily').value = st.fonts.fam; $('baseFontSize').value = st.fonts.size; $('lineSpacing').value = st.fonts.line; document.body.style.fontFamily = `'${st.fonts.fam}', sans-serif`; }
+        if (st.colors) {
+            $('h1Color').value = st.colors.h1 || '#ffeb3b';
+            $('h2Color').value = st.colors.h2 || '#22c55e';
+            $('h3Color').value = st.colors.h3 || '#38bdf8';
+            $('boldColor').value = st.colors.bold || '#fb923c';
+            $('optColor').value = st.colors.opt || '#ffffff';
+            $('thTextColor').value = st.colors.thTxt || '#ffeb3b';
+            $('tdTextColor').value = st.colors.tdTxt || '#ffffff';
+            $('tableBorderColor').value = st.colors.tBorder || '#ffffff';
+        }
+        if (st.tableGap !== undefined) $('tableBottomGap').value = st.tableGap;
+        $('bgSelect').value = st.bg || 'none';
+        customBgDataUrl = st.customBg || null;
+        if ($('bgSelect').value === 'custom') $('bgImgUpload').style.display = 'block';
+        isLightMode = !!st.theme;
+        if (isLightMode) { document.body.classList.add('light-mode'); $('themeToggle').innerText = '☀️ Light'; }
+        $('includeAnswerToggle').checked = st.includeAnswer !== undefined ? st.includeAnswer : true;
     }
+    applyTablePreviewColors();
     renderPreview();
 }
 
-['topM', 'bottomM', 'leftM', 'rightM', 'h1Color', 'h2Color', 'h3Color', 'boldColor', 'optColor', 'thBgColor', 'thTextColor', 'tableBorderColor', 'tableBottomGap'].forEach(id => { $(id).addEventListener('change', () => { renderPreview(); saveState(); }); });
+const formatPreviewText = (t, bHex) => (t || '').replace(/<b>(.*?)<\/b>/g, `<span style="color:${bHex};font-weight:700;">$1</span>`);
 
-function formatPreviewText(text, boldHex) { if(!text) return ""; return text.replace(/<b>(.*?)<\/b>/g, `<span style="color:${boldHex}; font-weight:bold;">$1</span>`); }
-
-window.moveEl = (sIdx, eIdx, dir) => {
-    if (eIdx + dir < 0 || eIdx + dir >= DATA[sIdx].length) return;
-    let temp = DATA[sIdx][eIdx]; DATA[sIdx][eIdx] = DATA[sIdx][eIdx + dir]; DATA[sIdx][eIdx + dir] = temp;
-    saveState(); renderPreview();
-};
-window.delEl = (sIdx, eIdx) => { DATA[sIdx].splice(eIdx, 1); saveState(); renderPreview(); };
-window.deleteSlide = (index) => { DATA.splice(index, 1); renderPreview(); saveState(); };
-window.changeAlign = (sIdx, eIdx, val) => { DATA[sIdx][eIdx].align = val; saveState(); renderPreview(); };
-window.updateMargin = (sIdx, eIdx, type, val) => { DATA[sIdx][eIdx][type] = parseInt(val) || 0; saveState(); renderPreview(); };
-window.addTextToSlide = (sIdx) => { DATA[sIdx].push({ type: 'p', text: 'नया टेक्स्ट...' }); saveState(); renderPreview(); };
-
-window.addImageToSlide = (sIdx) => {
-    let input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
-    input.onchange = (e) => {
-        let file = e.target.files[0]; if (!file) return;
-        let reader = new FileReader();
-        reader.onload = (ev) => {
-            let img = new Image();
-            img.onload = () => {
-                let maxDim = 1200; let w = img.width, h = img.height;
-                if (w > maxDim || h > maxDim) { let ratio = Math.min(maxDim/w, maxDim/h); w = Math.round(w * ratio); h = Math.round(h * ratio); }
-                let cvs = document.createElement('canvas'); cvs.width = w; cvs.height = h; cvs.getContext('2d').drawImage(img, 0, 0, w, h);
-                DATA[sIdx].push({ type: 'image', url: cvs.toDataURL('image/jpeg', 0.85), w: w, h: h, align: 'right', mt: 5, mr: 0, mb: 10, ml: 15 });
-                saveState(); renderPreview();
-            };
-            img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-    };
-    input.click();
-};
+window.moveEl = (s, e, d) => { if (e+d<0 || e+d>=DATA[s].length) return; [DATA[s][e], DATA[s][e+d]] = [DATA[s][e+d], DATA[s][e]]; saveState(); renderPreview(); };
+window.delEl = (s, e) => { DATA[s].splice(e, 1); saveState(); renderPreview(); };
+window.deleteSlide = s => { DATA.splice(s, 1); saveState(); renderPreview(); };
+window.addTextToSlide = s => { DATA[s].push({ type: 'p', text: 'नया टेक्स्ट...' }); saveState(); renderPreview(); };
 
 function renderPreview() {
-    const box = $("preview"); box.innerHTML = "";
+    const box = $('preview');
+    box.innerHTML = '';
     $('slideCountBadge').innerText = `${DATA.length} Slides`;
-    if(DATA.length === 0) { box.innerHTML = "<p style='text-align:center;'>No slides. Import HTML/JSON or click 'Add Slide'.</p>"; return; }
+    if (!DATA.length) { box.innerHTML = '<p style="text-align:center;color:var(--text-muted);">No slides yet. Import HTML/JSON or click + Slide.</p>'; return; }
 
-    const bc = $('boldColor').value, oc = $('optColor').value, bgUrl = getBgUrl();
-    const thBg = $('thBgColor').value, thTxt = $('thTextColor').value, tBorder = $('tableBorderColor').value;
-    const tGap = parseInt($('tableBottomGap').value) || 18;
-    const bSize = parseInt($('baseFontSize').value);
-    const lineGap = parseFloat($('lineSpacing').value);
+    const bc = $('boldColor').value, oc = $('optColor').value;
+    const thTxt = $('thTextColor').value, tdTxt = $('tdTextColor').value, tBorder = $('tableBorderColor').value;
+    const tGap = parseInt($('tableBottomGap').value) || 0;
+    const bSize = parseInt($('baseFontSize').value) || 28;
+    const lineGap = parseFloat($('lineSpacing').value) || 1.25;
+    const bgUrl = getBgUrl();
 
-    DATA.forEach((slideElements, sIdx) => {
-        const div = document.createElement("div"); div.className = "slide-card";
-        if(bgUrl) div.style.background = `url('${bgUrl}') center/cover no-repeat`; else div.style.backgroundColor = isLightMode ? "#ffffff" : "#000000";
-        
-        const headerBar = document.createElement("div"); headerBar.className = "slide-header-bar";
-        const isAnsSlide = slideElements.some(el => el.type === 'meta' && el.isAnswer);
-        headerBar.innerHTML = `<span><b>Slide #${sIdx + 1}</b>${isAnsSlide ? ' <i style="color:var(--sub-accent);font-weight:bold;">(Answer Slide)</i>' : ''}</span> 
-            <div>
-                <button class="btn btn-green" style="width:auto; padding:4px 10px; font-size:0.85em;" onclick="addTextToSlide(${sIdx})"><i class="fa fa-font"></i> Text</button>
-                <button class="btn btn-blue" style="width:auto; padding:4px 10px; font-size:0.85em;" onclick="addImageToSlide(${sIdx})"><i class="fa fa-image"></i> Image</button>
-                <button class="btn btn-red" style="width:auto; padding:4px 10px; font-size:0.85em;" onclick="deleteSlide(${sIdx})"><i class="fa fa-trash"></i></button>
+    DATA.forEach((slide, sIdx) => {
+        const card = document.createElement('div');
+        card.className = 'slide-card';
+        if (bgUrl) card.style.background = `url('${bgUrl}') center/cover no-repeat`;
+        else card.style.backgroundColor = isLightMode ? '#ffffff' : '#000000';
+
+        const hdr = document.createElement('div');
+        hdr.className = 'slide-header-bar';
+        const isAns = slide.some(el => el.type === 'meta' && el.isAnswer);
+        hdr.innerHTML = `<span><b>Slide #${sIdx + 1}</b> ${isAns ? '<span style="color:var(--sub-accent);">(Answer)</span>' : ''}</span>
+            <div style="display:flex;gap:6px;">
+                <button class="btn btn-green" style="width:auto;padding:4px 10px;font-size:0.8em;" onclick="addTextToSlide(${sIdx})">+ Text</button>
+                <button class="btn btn-red" style="width:auto;padding:4px 10px;font-size:0.8em;" onclick="deleteSlide(${sIdx})"><i class="fa fa-trash"></i></button>
             </div>`;
-        div.appendChild(headerBar);
+        card.appendChild(hdr);
 
-        const contentWrap = document.createElement("div"); contentWrap.className = "slide-content clearfix";
+        const wrap = document.createElement('div');
+        wrap.className = 'slide-content clearfix';
 
-        const appendNodeWrapper = (node, eIdx, el) => {
-            const row = document.createElement("div"); row.className = "el-row";
-            node.style.flex = "1";
-            if (el.type === 'image') {
-                let mt = el.mt !== undefined ? el.mt : 5, mr = el.mr !== undefined ? el.mr : 0, mb = el.mb !== undefined ? el.mb : 10, ml = el.ml !== undefined ? el.ml : 15;
-                if(el.align === 'right') row.style.cssText = `float: right; width: 35%; margin: ${mt}px ${mr}px ${mb}px ${ml}px; clear: right;`;
-                else if(el.align === 'left') row.style.cssText = `float: left; width: 35%; margin: ${mt}px ${mr}px ${mb}px ${ml}px; clear: left;`;
-                else row.style.cssText = `text-align: center; clear: both; margin: ${mt}px auto ${mb}px auto;`;
-            }
-            const ctrl = document.createElement("div"); ctrl.className = "el-ctrl";
-            let ctrlHtml = `<button title="Move Up" onclick="moveEl(${sIdx}, ${eIdx}, -1)"><i class="fa fa-arrow-up"></i></button>
-                            <button title="Move Down" onclick="moveEl(${sIdx}, ${eIdx}, 1)"><i class="fa fa-arrow-down"></i></button>
-                            <button title="Delete" onclick="delEl(${sIdx}, ${eIdx})" style="color:var(--bold-color);"><i class="fa fa-trash"></i></button>`;
-            if(el.type === 'image') {
-                let mt = el.mt !== undefined ? el.mt : 5, mr = el.mr !== undefined ? el.mr : 0, mb = el.mb !== undefined ? el.mb : 10, ml = el.ml !== undefined ? el.ml : 15;
-                ctrlHtml += `<select onchange="changeAlign(${sIdx}, ${eIdx}, this.value)">
-                    <option value="center" ${el.align==='center'?'selected':''}>Center</option>
-                    <option value="left" ${el.align==='left'?'selected':''}>Float Left</option>
-                    <option value="right" ${el.align==='right'?'selected':''}>Float Right</option>
-                </select>
-                <div class="margin-ctrl-grp" title="Margin: Top, Right, Bottom, Left">
-                    <span style="font-size:0.75em;color:var(--text-muted);font-weight:bold;">M:</span>
-                    <input type="number" title="Top" value="${mt}" onchange="updateMargin(${sIdx}, ${eIdx}, 'mt', this.value)">
-                    <input type="number" title="Right" value="${mr}" onchange="updateMargin(${sIdx}, ${eIdx}, 'mr', this.value)">
-                    <input type="number" title="Bottom" value="${mb}" onchange="updateMargin(${sIdx}, ${eIdx}, 'mb', this.value)">
-                    <input type="number" title="Left" value="${ml}" onchange="updateMargin(${sIdx}, ${eIdx}, 'ml', this.value)">
-                </div>`;
-            }
-            ctrl.innerHTML = ctrlHtml;
-            row.appendChild(node); row.appendChild(ctrl); contentWrap.appendChild(row);
-        };
+        slide.forEach((el, eIdx) => {
+            if (el.type === 'meta') return;
+            const row = document.createElement('div');
+            row.className = 'el-row';
 
-        slideElements.forEach((el, eIdx) => {
-            if (el.type === 'meta') {}
-            else if (el.type === 'h1' || el.type === 'h2' || el.type === 'h3') {
-                const node = document.createElement("div"); node.className = "p-" + el.type;
-                node.style.color = $('h' + el.type.replace('h','') + 'Color').value;
-                node.style.fontSize = (el.type==='h1' ? bSize*1.4 : (el.type==='h2' ? bSize*1.2 : bSize*1.1)) + "px";
-                node.contentEditable = "true"; node.innerHTML = formatPreviewText(el.text, bc);
+            const ctrl = document.createElement('div');
+            ctrl.className = 'el-ctrl';
+            ctrl.innerHTML = `<button onclick="moveEl(${sIdx},${eIdx},-1)"><i class="fa fa-arrow-up"></i></button>
+                              <button onclick="moveEl(${sIdx},${eIdx},1)"><i class="fa fa-arrow-down"></i></button>
+                              <button onclick="delEl(${sIdx},${eIdx})" style="color:#f43f5e;"><i class="fa fa-trash"></i></button>`;
+
+            let node;
+            if (el.type === 'h1' || el.type === 'h2' || el.type === 'h3') {
+                node = document.createElement('div');
+                node.className = 'p-' + el.type;
+                node.style.color = $(el.type + 'Color').value;
+                node.style.fontSize = (el.type === 'h1' ? bSize * 1.4 : el.type === 'h2' ? bSize * 1.2 : bSize * 1.08) + 'px';
+                node.contentEditable = 'true';
+                node.innerHTML = formatPreviewText(el.text, bc);
                 node.onblur = e => { DATA[sIdx][eIdx].text = e.target.innerText; saveState(); };
-                appendNodeWrapper(node, eIdx, el);
-            } 
-            else if (el.type === 'p' || el.type === 'mcq-q' || el.type === 'mcq-opt') {
-                const node = document.createElement("div"); node.className = "p-text"; 
-                node.style.color = (el.type === 'p') ? oc : ((el.type === 'mcq-q') ? $('h1Color').value : oc);
-                node.style.fontSize = (el.type === 'mcq-q' ? bSize*1.1 : bSize) + "px";
-                node.style.lineHeight = lineGap;
-                node.contentEditable = "true"; node.innerHTML = formatPreviewText(el.text, bc);
-                node.onblur = e => { DATA[sIdx][eIdx].text = e.target.innerText; saveState(); };
-                appendNodeWrapper(node, eIdx, el);
-            }
-            else if (el.type === 'ul') {
-                const ulWrap = document.createElement("div");
-                el.items.forEach((item, iIdx) => {
+            } else if (el.type === 'table') {
+                node = document.createElement('div');
+                node.className = 'preview-table-wrap';
+                node.style.marginBottom = tGap + 'px';
+                const tbl = document.createElement('table');
+                tbl.className = 'preview-table';
+                tbl.style.borderColor = tBorder;
+                el.rows.forEach((r, rIdx) => {
+                    const tr = document.createElement('tr');
+                    r.forEach((cell, cIdx) => {
+                        const cellEl = document.createElement(rIdx === 0 ? 'th' : 'td');
+                        cellEl.style.borderColor = tBorder;
+                        cellEl.style.color = rIdx === 0 ? thTxt : tdTxt;
+                        cellEl.style.fontSize = Math.round(bSize * 0.85) + 'px';
+                        cellEl.contentEditable = 'true';
+                        cellEl.innerHTML = formatPreviewText(cell, bc);
+                        cellEl.onblur = e => { DATA[sIdx][eIdx].rows[rIdx][cIdx] = e.target.innerText; saveState(); };
+                        tr.appendChild(cellEl);
+                    });
+                    tbl.appendChild(tr);
+                });
+                node.appendChild(tbl);
+            } else if (el.type === 'ul') {
+                node = document.createElement('div');
+                el.items.forEach(item => {
                     item = normListItem(item);
-                    const icon = item.important ? "☞ " : "➭ ";
-                    const liNode = document.createElement("div"); liNode.className = "p-li"; liNode.style.color = oc;
-                    liNode.style.fontSize = bSize + "px"; liNode.style.lineHeight = lineGap;
-                    liNode.contentEditable = "true"; liNode.innerHTML = icon + formatPreviewText(item.text, bc);
-                    liNode.onblur = e => { DATA[sIdx][eIdx].items[iIdx].text = e.target.innerText.replace(/^[☞➭➛•]\s*/, ""); saveState(); };
-                    ulWrap.appendChild(liNode);
-                    (item.sub || []).forEach((subText, subIdx) => {
-                        const subNode = document.createElement("div"); subNode.className = "p-li-sub"; subNode.style.color = oc;
-                        subNode.style.fontSize = (bSize*0.95) + "px"; subNode.style.lineHeight = lineGap;
-                        subNode.contentEditable = "true"; subNode.innerHTML = "➛ " + formatPreviewText(subText, bc);
-                        subNode.onblur = e => { DATA[sIdx][eIdx].items[iIdx].sub[subIdx] = e.target.innerText.replace(/^➛\s*/, ""); saveState(); };
-                        ulWrap.appendChild(subNode);
+                    const d = document.createElement('div');
+                    d.className = 'p-li';
+                    d.style.color = oc;
+                    d.style.fontSize = bSize + 'px';
+                    d.style.lineHeight = lineGap;
+                    d.innerHTML = (item.important ? '☞ ' : '➭ ') + formatPreviewText(item.text, bc);
+                    node.appendChild(d);
+                    (item.sub || []).forEach(sub => {
+                        const sd = document.createElement('div');
+                        sd.className = 'p-li-sub';
+                        sd.style.color = oc;
+                        sd.style.fontSize = (bSize * 0.92) + 'px';
+                        sd.innerHTML = '➛ ' + formatPreviewText(sub, bc);
+                        node.appendChild(sd);
                     });
                 });
-                appendNodeWrapper(ulWrap, eIdx, el);
-            }
-            else if (el.type === 'table') {
-                const tableWrap = document.createElement("div"); tableWrap.className = "preview-table-wrap";
-                tableWrap.style.marginBottom = tGap + "px";
-                const table = document.createElement("table"); table.className = "preview-table";
-                table.style.borderColor = tBorder;
-                el.rows.forEach((row, rIdx) => {
-                    const tr = document.createElement("tr");
-                    row.forEach((cell, cIdx) => {
-                        const td = document.createElement(rIdx === 0 ? "th" : "td");
-                        td.style.borderColor = tBorder;
-                        if(rIdx === 0) { td.style.backgroundColor = thBg; td.style.color = thTxt; }
-                        td.contentEditable = "true"; td.innerHTML = formatPreviewText(cell, bc);
-                        td.onblur = e => { DATA[sIdx][eIdx].rows[rIdx][cIdx] = e.target.innerText; saveState(); }; tr.appendChild(td);
-                    }); table.appendChild(tr);
-                });
-                tableWrap.appendChild(table); appendNodeWrapper(tableWrap, eIdx, el);
-            }
-            else if (el.type === 'image') {
-                const imgWrap = document.createElement("div");
-                const imgNode = document.createElement("img"); imgNode.src = el.url; imgNode.className = "preview-img";
-                if(el.align === 'right' || el.align === 'left') { imgNode.style.maxHeight = "180px"; } 
-                else { imgNode.style.maxHeight = "250px"; }
-                imgWrap.appendChild(imgNode);
-                appendNodeWrapper(imgWrap, eIdx, el);
-            }
-        });
-        div.appendChild(contentWrap); box.appendChild(div);
-    });
-}
-
-// ==============================================
-// EXACT HEIGHT MEASURE & FIXED TABLE GENERATOR
-// ==============================================
-function measureTextLines(ctx, text, maxWidth) {
-    if (!text) return 1;
-    let paras = text.split('\n');
-    let totalLines = 0;
-    paras.forEach(p => {
-        let words = p.trim().split(/\s+/);
-        if (!words[0]) { totalLines++; return; }
-        let line = '';
-        let linesCount = 1;
-        for (let i = 0; i < words.length; i++) {
-            let testLine = line + (line ? ' ' : '') + words[i];
-            if (ctx.measureText(testLine).width > maxWidth && line !== '') {
-                linesCount++;
-                line = words[i];
             } else {
-                line = testLine;
+                node = document.createElement('div');
+                node.className = 'p-text';
+                node.style.color = el.type === 'mcq-q' ? $('h1Color').value : oc;
+                node.style.fontSize = (el.type === 'mcq-q' ? bSize * 1.08 : bSize) + 'px';
+                node.style.lineHeight = lineGap;
+                node.contentEditable = 'true';
+                node.innerHTML = formatPreviewText(el.text, bc);
+                node.onblur = e => { DATA[sIdx][eIdx].text = e.target.innerText; saveState(); };
             }
-        }
-        totalLines += linesCount;
+
+            row.appendChild(node);
+            row.appendChild(ctrl);
+            wrap.appendChild(row);
+        });
+
+        card.appendChild(wrap);
+        box.appendChild(card);
     });
-    return Math.max(1, totalLines);
 }
 
 $('generateBtn').onclick = async () => {
-    if (DATA.length === 0) return alert("No Data! Please import HTML or JSON first.");
+    if (!DATA.length) return alert('No data!');
+    const includeAns = $('includeAnswerToggle').checked;
+    const slides = DATA.filter(s => includeAns || !s.some(el => el.type === 'meta' && el.isAnswer));
+    if (!slides.length) return alert('No slides to export.');
 
-    const includeAnswer = $('includeAnswerToggle').checked;
-    const slidesToRender = DATA.filter(slideElements => includeAnswer || !slideElements.some(el => el.type === 'meta' && el.isAnswer));
-    if (slidesToRender.length === 0) return alert("No slides to export with current 'Show Answer Slides' setting.");
+    const btn = $('generateBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Generating...';
 
-    const btn = $('generateBtn'); btn.innerHTML = "⏳ Generating PPTX..."; btn.disabled = true;
+    const pxW = 1300, pxH = 710, dpi = 96;
+    const m = { top: +$('topM').value, bottom: +$('bottomM').value, left: +$('leftM').value, right: +$('rightM').value };
+    const ppt = new PptxGenJS();
+    ppt.defineLayout({ name: 'S', width: pxW / dpi, height: pxH / dpi });
+    ppt.layout = 'S';
 
-    setTimeout(async () => {
-        const pxW = 1300, pxH = 710;
-        const m = { top:parseInt($('topM').value), bottom:parseInt($('bottomM').value), left:parseInt($('leftM').value), right:parseInt($('rightM').value) };
-        const ppt = new PptxGenJS(); ppt.defineLayout({ name:"S", width:pxW/96, height:pxH/96 }); ppt.layout = "S";
+    const fontFam = $('fontFamily').value;
+    const bSize = +$('baseFontSize').value || 28;
+    const lineMult = +$('lineSpacing').value || 1.25;
+    const colors = {
+        h1: $('h1Color').value.replace('#', ''),
+        h2: $('h2Color').value.replace('#', ''),
+        h3: $('h3Color').value.replace('#', ''),
+        b: $('boldColor').value.replace('#', ''),
+        n: $('optColor').value.replace('#', ''),
+        th: $('thTextColor').value.replace('#', ''),
+        td: $('tdTextColor').value.replace('#', ''),
+        border: $('tableBorderColor').value.replace('#', '')
+    };
+    const tableGapPx = +$('tableBottomGap').value || 0;
+    const bgUrl = getBgUrl();
 
-        let bgUrl = getBgUrl();
-        const fontFam = $('fontFamily').value;
-        const bSize = parseInt($('baseFontSize').value);
-        const lineMult = parseFloat($('lineSpacing').value);
-        
-        await document.fonts.load(`bold ${bSize}px '${fontFam}'`);
-        await document.fonts.load(`normal ${bSize}px '${fontFam}'`);
+    const measCanvas = document.createElement('canvas');
+    const mctx = measCanvas.getContext('2d');
 
-        const colors = { h1: $('h1Color').value, h2: $('h2Color').value, h3:$('h3Color').value, b: $('boldColor').value, n:$('optColor').value };
-        const thBgHex = $('thBgColor').value.replace('#', '');
-        const thTxtHex = $('thTextColor').value.replace('#', '');
-        const tBorderHex = $('tableBorderColor').value.replace('#', '');
-        const tableBottomGap = parseInt($('tableBottomGap').value) || 18;
-
-        for (const slideElements of slidesToRender) {
-            let s = ppt.addSlide();
-            if (bgUrl) s.background = { data: bgUrl }; else s.background = { color: isLightMode ? "FFFFFF" : "000000" };
-
-            let c = document.createElement("canvas"); c.width = pxW; c.height = pxH; 
-            let ctx = c.getContext("2d"); ctx.textBaseline = "top"; 
-            
-            let y = m.top; const bottomLimit = pxH - m.bottom;
-            let floatRegions = []; 
-
-            const triggerPagination = () => {
-                s.addImage({ data:c.toDataURL("image/png"), x:0, y:0, w:pxW/96, h:pxH/96 });
-                s = ppt.addSlide();
-                if (bgUrl) s.background = { data: bgUrl }; else s.background = { color: isLightMode ? "FFFFFF" : "000000" };
-                c = document.createElement("canvas"); c.width = pxW; c.height = pxH;
-                ctx = c.getContext("2d"); ctx.textBaseline = "top";
-                y = m.top; floatRegions = [];
-            };
-
-            const drawSmartText = (text, normalFont, boldFont, normalCol, boldCol, fontSize, leftIndent = 0) => {
-                if(!text) return;
-                const lineH = fontSize * lineMult;
-                const paras = text.split("\n");
-
-                paras.forEach(para => {
-                    if(!para.trim()) { y += lineH/2; return; }
-                    let parts = para.split(/(<b>.*?<\/b>)/g); let words = [];
-                    parts.forEach(part => {
-                        if(part.startsWith('<b>') && part.endsWith('</b>')) part.slice(3, -4).split(' ').forEach(w => { if(w) words.push({t: w, b: true}); });
-                        else part.split(' ').forEach(w => { if(w) words.push({t: w, b: false}); });
-                    });
-                    
-                    if (y + lineH > bottomLimit && y > m.top) triggerPagination();
-                    
-                    let dynStartX = m.left + leftIndent; let dynEndX = pxW - m.right;
-                    floatRegions.forEach(r => {
-                        if (y + lineH > r.y && y < r.y + r.h) {
-                            if (r.align === 'right') dynEndX = Math.min(dynEndX, r.x - 15);
-                            if (r.align === 'left') dynStartX = Math.max(dynStartX, r.x + r.w + 15);
-                        }
-                    });
-                    
-                    let currentX = dynStartX;
-
-                    for(let i=0; i<words.length; i++) {
-                        let w = words[i]; ctx.font = w.b ? boldFont : normalFont; ctx.fillStyle = w.b ? boldCol : normalCol;
-                        let metric = ctx.measureText(w.t + " ");
-                        
-                        if (currentX + metric.width > dynEndX && currentX !== dynStartX) { 
-                            y += lineH; 
-                            if (y + lineH > bottomLimit && y > m.top) triggerPagination();
-                            dynStartX = m.left + leftIndent; dynEndX = pxW - m.right;
-                            floatRegions.forEach(r => {
-                                if (y + lineH > r.y && y < r.y + r.h) {
-                                    if (r.align === 'right') dynEndX = Math.min(dynEndX, r.x - 15);
-                                    if (r.align === 'left') dynStartX = Math.max(dynStartX, r.x + r.w + 15);
-                                }
-                            });
-                            currentX = dynStartX;
-                        }
-                        ctx.fillText(w.t + " ", currentX, y); currentX += metric.width;
-                    }
-                    y += lineH;
-                });
-            };
-
-            slideElements.forEach((el) => {
-                if (el.type === 'meta') {}
-                else if (el.type === 'image') {
-                    let targetW = (pxW - m.left - m.right);
-                    if(el.align === 'left' || el.align === 'right') targetW = targetW * 0.35; 
-                    let scale = targetW / el.w;
-                    let targetH = el.h * scale;
-                    if (targetH > 350) { targetH = 350; targetW = el.w * (targetH / el.h); }
-                    let mt = el.mt !== undefined ? el.mt : 5, mr = el.mr !== undefined ? el.mr : 0, mb = el.mb !== undefined ? el.mb : 10, ml = el.ml !== undefined ? el.ml : 15;
-                    let imgY = y + mt;
-                    if (imgY + targetH > bottomLimit && y > m.top) { triggerPagination(); imgY = m.top + mt; }
-                    let imgX;
-                    if(el.align === 'right') imgX = pxW - m.right - targetW - mr;
-                    else if(el.align === 'left') imgX = m.left + ml;
-                    else imgX = m.left + ((pxW - m.left - m.right) - targetW) / 2;
-                    s.addImage({ data: el.url, x: imgX/96, y: imgY/96, w: targetW/96, h: targetH/96 });
-                    if (el.align === 'right' || el.align === 'left') {
-                        floatRegions.push({ x: imgX, y: imgY, w: targetW, h: targetH + mb, align: el.align });
-                    } else { y += targetH + mt + mb; }
-                }
-                else if (el.type === 'h1' || el.type === 'h2' || el.type === 'h3') {
-                    let sz = el.type === 'h1' ? bSize*1.5 : (el.type === 'h2' ? bSize*1.2 : bSize*1.1);
-                    drawSmartText(el.text, `bold ${sz}px '${fontFam}'`, `bold ${sz}px '${fontFam}'`, colors[el.type], colors[el.type], sz); y+=10;
-                }
-                else if (el.type === 'p' || el.type === 'mcq-q' || el.type === 'mcq-opt') {
-                    let sz = el.type === 'mcq-q' ? bSize*1.1 : bSize; 
-                    let tc = el.type === 'mcq-q' ? colors.h1 : colors.n;
-                    drawSmartText(el.text, `normal ${sz}px '${fontFam}'`, `bold ${sz}px '${fontFam}'`, tc, colors.b, sz);
-                    y += (el.type === 'mcq-opt') ? 2 : 4;
-                }
-                else if (el.type === 'ul') {
-                    el.items.forEach(item => {
-                        item = normListItem(item);
-                        const icon = item.important ? "☞ " : "➭ ";
-                        drawSmartText(icon + item.text, `normal ${bSize}px '${fontFam}'`, `bold ${bSize}px '${fontFam}'`, colors.n, colors.b, bSize, 20); y+=2;
-                        (item.sub || []).forEach(subText => {
-                            drawSmartText("➛ " + subText, `normal ${bSize*0.9}px '${fontFam}'`, `bold ${bSize*0.9}px '${fontFam}'`, colors.n, colors.b, bSize*0.9, 45); y+=2;
-                        });
-                    });
-                    y+=5;
-                }
-                else if (el.type === 'table') {
-                    y += 12; // Small space before table
-                    const tableFontPx = Math.round(bSize * 0.85);
-                    const cellLineH = tableFontPx * 1.25;
-                    const cellPadV = 10;
-                    const cellPadH = 12;
-                    const maxW = pxW - m.left - m.right;
-                    const numCols = el.rows[0].length || 1;
-                    const colW = maxW / numCols;
-
-                    const getRowHeight = (rowArr) => {
-                        let maxLines = 1;
-                        rowArr.forEach(cellHtml => {
-                            let cleanTxt = cellHtml.replace(/<b>|<\/b>/g, '');
-                            let isBold = cellHtml.includes('<b>') || rowArr === el.rows[0];
-                            ctx.font = `${isBold ? 'bold' : 'normal'} ${tableFontPx}px '${fontFam}'`;
-                            let lines = measureTextLines(ctx, cleanTxt, colW - (cellPadH * 2));
-                            if (lines > maxLines) maxLines = lines;
-                        });
-                        return Math.max(46, (maxLines * cellLineH) + (cellPadV * 2));
-                    };
-
-                    const renderTableChunk = (chunk, rowHeights, startYPos) => {
-                        let pptRows = chunk.map((rowArr, rIdxChunk) => {
-                            let isHead = (rowArr === el.rows[0]);
-                            let rowBg = isHead ? thBgHex : (rIdxChunk % 2 === 0 ? 'FFFFFF' : 'F1F5F9');
-                            let borderObj = { pt: 1.5, color: tBorderHex }; // White outline for dark slides
-
-                            return rowArr.map(cellHtml => {
-                                return {
-                                    text: cellHtml.replace(/<b>|<\/b>/g, ''),
-                                    options: {
-                                        color: isHead ? thTxtHex : '000000',
-                                        bold: isHead || cellHtml.includes('<b>'),
-                                        fontFace: fontFam,
-                                        fontSize: Math.round(tableFontPx * 0.75), // px to pt conversion
-                                        fill: { color: rowBg }, // Object format fixes header BG bug
-                                        border: [borderObj, borderObj, borderObj, borderObj],
-                                        align: 'left',
-                                        valign: 'middle',
-                                        margin: [cellPadV, cellPadH, cellPadV, cellPadH]
-                                    }
-                                };
-                            });
-                        });
-                        s.addTable(pptRows, {
-                            x: m.left / 96,
-                            y: startYPos / 96,
-                            w: maxW / 96,
-                            rowH: rowHeights.map(h => h / 96), // Exact row heights so PPTX & Canvas stay in sync
-                            border: { pt: 1.5, color: tBorderHex }
-                        });
-                    };
-
-                    let currentRowChunk = [];
-                    let currentChunkHeights = [];
-                    let startY = y;
-
-                    for (let rIdx = 0; rIdx < el.rows.length; rIdx++) {
-                        let estRowHeight = getRowHeight(el.rows[rIdx]);
-
-                        if (y + estRowHeight > bottomLimit && currentRowChunk.length > 0) {
-                            renderTableChunk(currentRowChunk, currentChunkHeights, startY);
-                            triggerPagination();
-                            currentRowChunk = []; currentChunkHeights = [];
-                            startY = m.top;
-                            if (rIdx > 0 && el.rows[0]) {
-                                let headH = getRowHeight(el.rows[0]);
-                                currentRowChunk.push(el.rows[0]);
-                                currentChunkHeights.push(headH);
-                                y += headH;
-                            }
-                        }
-                        currentRowChunk.push(el.rows[rIdx]);
-                        currentChunkHeights.push(estRowHeight);
-                        y += estRowHeight;
-                    }
-                    if (currentRowChunk.length > 0) {
-                        renderTableChunk(currentRowChunk, currentChunkHeights, startY);
-                    }
-                    y += tableBottomGap; // Controlled space below table
-                }
+    const estimateLines = (txt, maxWpx, fontPx, bold = false) => {
+        mctx.font = `${bold ? 'bold' : 'normal'} ${fontPx}px '${fontFam}', sans-serif`;
+        const clean = (txt || '').replace(/<\/?b>/g, '');
+        let lines = 0;
+        clean.split('\n').forEach(p => {
+            const words = p.trim().split(/\s+/).filter(Boolean);
+            if (!words.length) { lines += 0.6; return; }
+            let cur = '', cnt = 1;
+            words.forEach(w => {
+                const test = cur ? cur + ' ' + w : w;
+                if (mctx.measureText(test).width > maxWpx && cur) { cnt++; cur = w; }
+                else cur = test;
             });
+            lines += cnt;
+        });
+        return Math.max(1, lines);
+    };
 
-            s.addImage({ data:c.toDataURL("image/png"), x:0, y:0, w:pxW/96, h:pxH/96 });
-        }
-        
-        ppt.writeFile({ fileName: "Study_Notes_Pro_V6.pptx" }).then(() => { btn.innerHTML = "✅ Download Successful!"; setTimeout(()=>btn.innerHTML="💾 Generate PPTX File", 3000); btn.disabled = false; });
-    }, 100);
+    const toRuns = (txt, baseHex, boldHex, ptSize) => {
+        const parts = (txt || '').split(/(<b>.*?<\/b>)/g);
+        const runs = [];
+        parts.forEach(part => {
+            if (!part) return;
+            const isB = part.startsWith('<b>') && part.endsWith('</b>');
+            const val = isB ? part.slice(3, -4) : part;
+            if (val) runs.push({ text: val, options: { fontFace: fontFam, fontSize: ptSize, color: isB ? boldHex : baseHex, bold: isB } });
+        });
+        return runs.length ? runs : [{ text: '', options: { fontFace: fontFam, fontSize: ptSize, color: baseHex } }];
+    };
+
+    slides.forEach(slideEl => {
+        let s = ppt.addSlide();
+        if (bgUrl) s.background = { data: bgUrl };
+        else s.background = { color: isLightMode ? 'FFFFFF' : '000000' };
+
+        let yPx = m.top;
+        const maxWpx = pxW - m.left - m.right;
+        const bottomPx = pxH - m.bottom;
+
+        const newSlide = () => {
+            s = ppt.addSlide();
+            if (bgUrl) s.background = { data: bgUrl };
+            else s.background = { color: isLightMode ? 'FFFFFF' : '000000' };
+            yPx = m.top;
+        };
+
+        slideEl.forEach(el => {
+            if (el.type === 'meta') return;
+
+            if (el.type === 'table') {
+                yPx += 10;
+                const cols = el.rows[0].length || 1;
+                const colWpx = maxWpx / cols;
+                const tFontPx = Math.round(bSize * 0.85);
+                const tPt = Math.round(tFontPx * 0.72);
+                const borderObj = { pt: 1.25, color: colors.border };
+
+                const rowHeightsPx = el.rows.map((r, rIdx) => {
+                    let maxL = 1;
+                    r.forEach(c => {
+                        const l = estimateLines(c, colWpx - 24, tFontPx, rIdx === 0 || c.includes('<b>'));
+                        if (l > maxL) maxL = l;
+                    });
+                    return Math.max(46, Math.ceil(maxL * tFontPx * 1.38 + 20));
+                });
+
+                const totalHpx = rowHeightsPx.reduce((a, b) => a + b, 0);
+                if (yPx + totalHpx > bottomPx && yPx > m.top) newSlide();
+
+                const pptRows = el.rows.map((r, rIdx) => r.map(c => ({
+                    text: c.replace(/<\/?b>/g, ''),
+                    options: {
+                        fontFace: fontFam,
+                        fontSize: tPt,
+                        color: rIdx === 0 ? colors.th : colors.td,
+                        bold: rIdx === 0 || c.includes('<b>'),
+                        fill: { transparency: 100 },
+                        border: [borderObj, borderObj, borderObj, borderObj],
+                        valign: 'middle',
+                        margin: [8, 10, 8, 10]
+                    }
+                })));
+
+                s.addTable(pptRows, {
+                    x: m.left / dpi,
+                    y: yPx / dpi,
+                    w: maxWpx / dpi,
+                    rowH: rowHeightsPx.map(h => h / dpi),
+                    autoPage: false
+                });
+
+                yPx += totalHpx + tableGapPx;
+                return;
+            }
+
+            if (el.type === 'ul') {
+                el.items.forEach(item => {
+                    item = normListItem(item);
+                    const icon = item.important ? '☞ ' : '➭ ';
+                    const lines = estimateLines(icon + item.text, maxWpx - 24, bSize, item.text.includes('<b>'));
+                    const hPx = lines * bSize * lineMult + 6;
+                    if (yPx + hPx > bottomPx && yPx > m.top) newSlide();
+                    s.addText(toRuns(icon + item.text, colors.n, colors.b, Math.round(bSize * 0.72)), {
+                        x: (m.left + 16) / dpi, y: yPx / dpi, w: (maxWpx - 16) / dpi, h: hPx / dpi, valign: 'top'
+                    });
+                    yPx += hPx;
+                    (item.sub || []).forEach(sub => {
+                        const subPx = bSize * 0.92;
+                        const sLines = estimateLines('➛ ' + sub, maxWpx - 52, subPx, sub.includes('<b>'));
+                        const shPx = sLines * subPx * lineMult + 4;
+                        if (yPx + shPx > bottomPx && yPx > m.top) newSlide();
+                        s.addText(toRuns('➛ ' + sub, colors.n, colors.b, Math.round(subPx * 0.72)), {
+                            x: (m.left + 44) / dpi, y: yPx / dpi, w: (maxWpx - 44) / dpi, h: shPx / dpi, valign: 'top'
+                        });
+                        yPx += shPx;
+                    });
+                });
+                yPx += 8;
+                return;
+            }
+
+            const isH = el.type === 'h1' || el.type === 'h2' || el.type === 'h3';
+            const fPx = el.type === 'h1' ? bSize * 1.4 : el.type === 'h2' ? bSize * 1.2 : el.type === 'h3' ? bSize * 1.08 : el.type === 'mcq-q' ? bSize * 1.08 : bSize;
+            const colHex = isH ? colors[el.type] : (el.type === 'mcq-q' ? colors.h1 : colors.n);
+            const lines = estimateLines(el.text, maxWpx, fPx, isH || el.text.includes('<b>'));
+            const hPx = lines * fPx * lineMult + (isH ? 12 : 6);
+            if (yPx + hPx > bottomPx && yPx > m.top) newSlide();
+
+            const runs = isH
+                ? [{ text: el.text.replace(/<\/?b>/g, ''), options: { fontFace: fontFam, fontSize: Math.round(fPx * 0.72), color: colHex, bold: true } }]
+                : toRuns(el.text, colHex, colors.b, Math.round(fPx * 0.72));
+
+            s.addText(runs, { x: m.left / dpi, y: yPx / dpi, w: maxWpx / dpi, h: hPx / dpi, valign: 'top' });
+            yPx += hPx;
+        });
+    });
+
+    ppt.writeFile({ fileName: 'Study_Notes_Pro_V7.pptx' }).then(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
+        setTimeout(() => { btn.innerHTML = '<i class="fa fa-download"></i> Generate PPTX File'; }, 2500);
+    });
 };
 
-window.onload = () => loadState();
+window.onload = loadState;
 </script>
 </body>
 </html>
