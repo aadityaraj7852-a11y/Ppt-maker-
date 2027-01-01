@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker — V12 (UL Export Fix + Corner Image Resize)</title>
+<title>Ultimate PPT Maker — V13 (Devanagari XML + Clean Image Flow)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
@@ -15,14 +15,14 @@
     --h3-accent: #38bdf8;
     --bold-color: #fb923c;
     --bg-main: #070b14;
-    --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
-               radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 40%),
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+               radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 42%),
                #070b14;
-    --card-bg: rgba(17, 24, 39, 0.88);
+    --card-bg: rgba(15, 23, 42, 0.88);
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
-    --border: rgba(148, 163, 184, 0.18);
-    --input-bg: rgba(9, 13, 24, 0.9);
+    --border: rgba(148, 163, 184, 0.2);
+    --input-bg: rgba(9, 13, 24, 0.92);
     --slide-bg: #000000;
     --table-border: rgba(255, 255, 255, 0.45);
     --ppt-font: 'Mukta', sans-serif;
@@ -31,49 +31,52 @@
 body.light-mode {
     --accent: #d97706; --sub-accent: #16a34a; --h3-accent: #0284c7; --bold-color: #dc2626;
     --bg-main: #f4f7fb;
-    --bg-grad: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 35%),
-               radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08), transparent 40%),
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.09), transparent 36%),
+               radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.09), transparent 42%),
                #f4f7fb;
-    --card-bg: rgba(255, 255, 255, 0.94); --text-main: #0f172a; --text-muted: #475569;
-    --border: rgba(15, 23, 42, 0.12); --input-bg: #f8fafc; --slide-bg: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.95); --text-main: #0f172a; --text-muted: #475569;
+    --border: rgba(15, 23, 42, 0.13); --input-bg: #f8fafc; --slide-bg: #ffffff;
     --table-border: rgba(15, 23, 42, 0.28);
 }
 
 * { box-sizing: border-box; }
 
+/* UI Font strictly locked */
 body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background: var(--bg-grad); color: var(--text-main); margin: 0; padding: 22px; min-height: 100vh;
+    background: var(--bg-grad); color: var(--text-main); margin: 0; padding: 20px; min-height: 100vh;
 }
 
-.main-wrapper { display: flex; gap: 24px; max-width: 1640px; margin: 0 auto; align-items: flex-start; }
+.main-wrapper { display: flex; gap: 22px; max-width: 1640px; margin: 0 auto; align-items: flex-start; }
 .left-panel {
-    flex: 0 0 500px; background: var(--card-bg); backdrop-filter: blur(16px);
-    padding: 22px; border-radius: 20px; border: 1px solid var(--border);
-    position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow-y: auto;
+    flex: 0 0 490px; background: var(--card-bg); backdrop-filter: blur(18px);
+    padding: 22px; border-radius: 22px; border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto;
 }
 .right-panel {
-    flex: 1; background: var(--card-bg); backdrop-filter: blur(16px);
-    padding: 24px; border-radius: 20px; border: 1px solid var(--border); min-height: calc(100vh - 44px);
+    flex: 1; background: var(--card-bg); backdrop-filter: blur(18px);
+    padding: 24px; border-radius: 22px; border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); min-height: calc(100vh - 40px);
 }
 @media (max-width: 1080px) {
     .main-wrapper { flex-direction: column; }
     .left-panel { position: static; flex: auto; width: 100%; max-height: none; }
 }
 
-.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .header-row h2 {
-    margin: 0; font-weight: 800; font-size: 1.4em;
+    margin: 0; font-weight: 800; font-size: 1.38em;
     background: linear-gradient(90deg, var(--accent), #38bdf8);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-.brand-sub { font-size: 0.78em; color: var(--text-muted); font-weight: 600; }
+.brand-sub { font-size: 0.76em; color: var(--text-muted); font-weight: 600; }
 .theme-btn { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; cursor: pointer; font-weight: 700; }
 
-.section-label { color: var(--text-muted); font-weight: 700; margin-top: 16px; margin-bottom: 6px; font-size: 0.84em; text-transform: uppercase; letter-spacing: 0.05em; }
+.section-label { color: var(--text-muted); font-weight: 700; margin-top: 15px; margin-bottom: 6px; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.06em; }
 textarea, input[type="number"], select {
     width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-top: 4px; font-size: 0.94em;
+    background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-top: 4px; font-size: 0.93em;
 }
 input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; background: var(--input-bg); margin-top: 4px; }
 
@@ -81,12 +84,12 @@ input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10
 .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.mini-lbl { display: block; margin-top: 4px; font-size: 0.74em; color: var(--text-muted); font-weight: 700; }
+.mini-lbl { display: block; margin-top: 4px; font-size: 0.73em; color: var(--text-muted); font-weight: 700; }
 
 .btn {
     width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px;
-    cursor: pointer; font-weight: 700; font-size: 0.9em; color: #fff;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.18s;
+    cursor: pointer; font-weight: 700; font-size: 0.89em; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.16s;
 }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -100,7 +103,7 @@ input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10
 
 .demo-btn-group { display: flex; gap: 8px; margin-bottom: 6px; }
 .switch-row { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 10px; gap: 10px; }
-.switch-row span { font-weight: 700; font-size: 0.86em; }
+.switch-row span { font-weight: 700; font-size: 0.85em; }
 .switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .slider-round { position: absolute; cursor: pointer; inset: 0; background-color: #64748b; transition: .25s; border-radius: 24px; }
@@ -110,7 +113,7 @@ input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10
 
 .preview-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
 .pill-badge { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 12px; border-radius: 999px; font-size: 0.85em; font-weight: 700; }
-.tip-box { background: var(--input-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 12px; font-size: 0.88em; color: var(--text-muted); margin-bottom: 20px; }
+.tip-box { background: var(--input-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 12px; font-size: 0.87em; color: var(--text-muted); margin-bottom: 20px; }
 .preview-list { display: flex; flex-direction: column; gap: 26px; }
 
 .slide-card {
@@ -159,6 +162,7 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
 .preview-table.is-solid td { background: rgba(11, 18, 32, 0.85) !important; }
 body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.95) !important; }
 
+/* Clean draggable/resizable image box — no arrow glyph */
 .draggable-img-box {
     position: relative; z-index: 12; cursor: grab; user-select: none;
     border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 12px;
@@ -168,18 +172,17 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
 .draggable-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .img-badge {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    position: absolute; top: 6px; left: 6px; background: rgba(15, 23, 42, 0.85); color: #fff;
-    font-size: 0.7em; padding: 2px 7px; border-radius: 999px; pointer-events: none;
+    position: absolute; top: 6px; left: 6px; background: rgba(15, 23, 42, 0.82); color: #fff;
+    font-size: 0.68em; padding: 2px 7px; border-radius: 999px; pointer-events: none;
 }
 .img-del-btn {
     position: absolute; top: 6px; right: 6px; background: #e11d48; color: #fff; border: none;
     width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 0.75em;
 }
-.img-resize-handle {
-    position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
-    background: var(--accent); color: #000; font-size: 12px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    cursor: nwse-resize; border-top-left-radius: 8px; touch-action: none;
+.img-resize-zone {
+    position: absolute; right: 0; bottom: 0; width: 18px; height: 18px;
+    background: rgba(255, 235, 59, 0.85); border-top-left-radius: 8px;
+    cursor: nwse-resize; touch-action: none;
 }
 .clearfix::after { content: ""; clear: both; display: table; }
 </style>
@@ -190,8 +193,8 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     <div class="left-panel">
         <div class="header-row">
             <div>
-                <h2>PPT Studio Pro V12</h2>
-                <span class="brand-sub">UL Export Fixed • Corner Resize • Auto-Slide</span>
+                <h2>PPT Studio Pro V13</h2>
+                <span class="brand-sub">Devanagari XML • Clean Flow • Polished UI</span>
             </div>
             <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
@@ -243,7 +246,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
                 </select>
             </div>
             <div><span class="mini-lbl">Base Size</span><input type="number" id="baseFontSize" value="26"></div>
-            <div><span class="mini-lbl">Line Gap</span><input type="number" id="lineSpacing" value="1.28" step="0.05"></div>
+            <div><span class="mini-lbl">Line Gap</span><input type="number" id="lineSpacing" value="1.32" step="0.05"></div>
         </div>
 
         <div class="section-label">Text Colors</div>
@@ -288,7 +291,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
             <span id="slideCountBadge" class="pill-badge">0 Slides</span>
         </div>
         <div class="tip-box">
-            <b>V12 Fixes:</b> (1) <code>&lt;ul&gt;</code> बुलेट पॉइंट्स अब Editable PPTX में भी पूरे एक्सपोर्ट होंगे (V11 में छूट गए थे)। (2) इमेज के नीचे-दाएँ कोने (<b>↘</b>) को खींचकर उसकी चौड़ाई और ऊँचाई resize करें।
+            <b>V13:</b> Editable PPTX में Devanagari XML (`lang: 'hi-IN'` + `cs` font mapping) जोड़ा गया है। इमेज के कोने से resize करने के लिए बिना arrow के clean corner handle दिया गया है, और इमेज के बीच में आने पर लाइनें natural flow में टूटती हैं।
         </div>
         <div id="preview" class="preview-list"></div>
     </div>
@@ -367,7 +370,7 @@ $('bgImgUpload').onchange = e => {
 };
 
 const DEMO_HTML = `<h1>राजस्थान का इतिहास — प्रमुख युद्ध</h1>
-<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे।</p>
+<p>यह एक सामान्य पैराग्राफ है। इसमें <b>हल्दीघाटी</b> व अन्य <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे।</p>
 <h2>1. हल्दीघाटी का युद्ध (1576 ई.)</h2>
 <ul>
   <li>यह युद्ध <b>18 जून 1576</b> को हल्दीघाटी दर्रे में हुआ।</li>
@@ -509,10 +512,10 @@ $('importJsonBtn').onclick = () => {
     } catch (e) { alert('Invalid JSON: ' + e.message); }
 };
 
-$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV12'); renderPreview(); } };
+$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV13'); renderPreview(); } };
 
 function saveState() {
-    localStorage.setItem('pptStateProV12', JSON.stringify({
+    localStorage.setItem('pptStateProV13', JSON.stringify({
         data: DATA,
         margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
         fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
@@ -524,7 +527,7 @@ function saveState() {
 }
 
 function loadState() {
-    const raw = localStorage.getItem('pptStateProV12');
+    const raw = localStorage.getItem('pptStateProV13');
     if (raw) {
         const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
         if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
@@ -601,7 +604,7 @@ function renderPreview() {
     const thTxt = $('thTextColor').value, tdTxt = $('tdTextColor').value, tBorder = $('tableBorderColor').value;
     const tGap = parseInt($('tableBottomGap').value) || 0;
     const bSize = parseInt($('baseFontSize').value) || 26;
-    const lineGap = parseFloat($('lineSpacing').value) || 1.28;
+    const lineGap = parseFloat($('lineSpacing').value) || 1.32;
     const isTrans = $('tableTransparentToggle').checked;
     const bgUrl = getBgUrl();
 
@@ -625,11 +628,11 @@ function renderPreview() {
         floatImgs.forEach(({ el, eIdx }) => {
             const imgBox = document.createElement('div'); imgBox.className = 'draggable-img-box';
             imgBox.style.cssText = `position:absolute;left:${el.xRatio*100}%;top:${el.yRatio*100}%;width:${el.wRatio*100}%;height:${el.hRatio*100}%;`;
-            imgBox.innerHTML = `<img src="${el.url}"><span class="img-badge">Drag</span><button class="img-del-btn" onclick="delEl(${sIdx},${eIdx})">×</button><div class="img-resize-handle" title="Resize">↘</div>`;
+            imgBox.innerHTML = `<img src="${el.url}"><span class="img-badge">Drag</span><button class="img-del-btn" onclick="delEl(${sIdx},${eIdx})">×</button><div class="img-resize-zone" title="Resize"></div>`;
             imgBox.addEventListener('pointerdown', ev => {
                 if (ev.target.classList.contains('img-del-btn')) return;
                 ev.preventDefault();
-                const isResize = ev.target.classList.contains('img-resize-handle');
+                const isResize = ev.target.classList.contains('img-resize-zone');
                 dragState = {
                     sIdx, eIdx, mode: isResize ? 'resize' : 'move',
                     startX: ev.clientX, startY: ev.clientY,
@@ -645,11 +648,13 @@ function renderPreview() {
             if (el.type === 'meta' || el.type === 'float-img') return;
             const row = document.createElement('div'); row.className = 'el-row';
 
+            // Natural flow split around centered/side images
             if (el.type !== 'table' && floatImgs.length) {
-                const hit = floatImgs.find(f => curYRatio >= (f.el.yRatio - 0.08) && curYRatio <= (f.el.yRatio + f.el.hRatio + 0.04));
+                const hit = floatImgs.find(f => curYRatio >= (f.el.yRatio - 0.08) && curYRatio <= (f.el.yRatio + f.el.hRatio + 0.03));
                 if (hit) {
                     if (hit.el.xRatio > 0.52) row.style.paddingRight = Math.round(hit.el.wRatio * 100 + 3) + '%';
                     else if (hit.el.xRatio < 0.28) row.style.paddingLeft = Math.round(hit.el.wRatio * 100 + 3) + '%';
+                    else row.style.marginTop = Math.round(hit.el.hRatio * 100 + 4) + 'px';
                 }
             }
 
@@ -763,7 +768,7 @@ function measureSlideHeight(slideEl, mctx, fontFam, bSize, lineMult, maxWpx, tab
     return totalH;
 }
 
-// 1) EDITABLE PPTX (UL EXPORT RESTORED)
+// 1) EDITABLE PPTX WITH DEVANAGARI XML MAPPING
 $('generateBtn').onclick = async () => {
     if (!DATA.length) return alert('No data!');
     const includeAns = $('includeAnswerToggle').checked;
@@ -781,7 +786,7 @@ $('generateBtn').onclick = async () => {
 
         const fontFam = $('fontFamily').value;
         const baseFontPx = +$('baseFontSize').value || 26;
-        const lineMult = +$('lineSpacing').value || 1.28;
+        const lineMult = +$('lineSpacing').value || 1.32;
         const isTrans = $('tableTransparentToggle').checked;
         const autoFit = $('autoFitToggle').checked;
         const tableGapPx = +$('tableBottomGap').value || 18;
@@ -810,15 +815,26 @@ $('generateBtn').onclick = async () => {
             return Math.max(1, lines);
         };
 
+        const runOpt = (ptSize, colorHex, bold = false) => ({
+            fontFace: fontFam,
+            fontSize: ptSize,
+            color: colorHex,
+            bold,
+            lang: 'hi-IN',
+            latin: fontFam,
+            ea: fontFam,
+            cs: fontFam
+        });
+
         const toRuns = (txt, baseHex, boldHex, ptSize) => {
             const parts = (txt || '').split(/(<b>.*?<\/b>)/g); const runs = [];
             parts.forEach(part => {
                 if (!part) return;
                 const isB = part.startsWith('<b>') && part.endsWith('</b>');
                 const val = isB ? part.slice(3, -4) : part;
-                if (val) runs.push({ text: val, options: { fontFace: fontFam, fontSize: ptSize, color: isB ? boldHex : baseHex, bold: isB, lang: 'hi-IN' } });
+                if (val) runs.push({ text: val, options: runOpt(ptSize, isB ? boldHex : baseHex, isB) });
             });
-            return runs.length ? runs : [{ text: '', options: { fontFace: fontFam, fontSize: ptSize, color: baseHex, lang: 'hi-IN' } }];
+            return runs.length ? runs : [{ text: '', options: runOpt(ptSize, baseHex, false) }];
         };
 
         slides.forEach(slideEl => {
@@ -868,9 +884,7 @@ $('generateBtn').onclick = async () => {
                     const pptRows = el.rows.map((r, rIdx) => r.map(c => ({
                         text: (c || '').replace(/<\/?b>/g, ''),
                         options: {
-                            fontFace: fontFam, fontSize: tPt, lang: 'hi-IN',
-                            color: rIdx === 0 ? colors.th : colors.td,
-                            bold: rIdx === 0 || (c || '').includes('<b>'),
+                            ...runOpt(tPt, rIdx === 0 ? colors.th : colors.td, rIdx === 0 || (c || '').includes('<b>')),
                             fill: isTrans ? { transparency: 100 } : { color: rIdx === 0 ? '2C3E50' : (isLightMode ? 'FFFFFF' : '0B1220') },
                             border: [borderObj, borderObj, borderObj, borderObj],
                             valign: 'middle', margin: [8, 10, 8, 10]
@@ -927,16 +941,17 @@ $('generateBtn').onclick = async () => {
                 const hPx = Math.ceil(lines * fPx * lineMult) + (isH ? 14 : 8);
                 if (yPx + hPx > bottomPx && yPx > m.top) newSlide();
 
+                const pt = Math.max(10, Math.round(fPx * 0.72));
                 const runs = isH
-                    ? [{ text: txt.replace(/<\/?b>/g, ''), options: { fontFace: fontFam, fontSize: Math.max(11, Math.round(fPx * 0.72)), color: colHex, bold: true, lang: 'hi-IN' } }]
-                    : toRuns(txt, colHex, colors.b, Math.max(10, Math.round(fPx * 0.72)));
+                    ? [{ text: txt.replace(/<\/?b>/g, ''), options: runOpt(pt, colHex, true) }]
+                    : toRuns(txt, colHex, colors.b, pt);
 
                 s.addText(runs, { x: boxX / dpi, y: yPx / dpi, w: boxW / dpi, h: hPx / dpi, valign: 'top' });
                 yPx += hPx;
             });
         });
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V12_Editable.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V13_Editable.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
@@ -959,7 +974,7 @@ $('generateExactBtn').onclick = async () => {
     try {
         const fontFam = $('fontFamily').value;
         const baseFontPx = +$('baseFontSize').value || 26;
-        const lineMult = +$('lineSpacing').value || 1.28;
+        const lineMult = +$('lineSpacing').value || 1.32;
         const tableGapPx = +$('tableBottomGap').value || 18;
         const isTrans = $('tableTransparentToggle').checked;
         const autoFit = $('autoFitToggle').checked;
@@ -1045,6 +1060,7 @@ $('generateExactBtn').onclick = async () => {
                         const iw = hit.el.wRatio * pxW;
                         if (hit.el.xRatio > 0.52) endX = Math.min(endX, hit.el.xRatio * pxW - 16);
                         else if (hit.el.xRatio < 0.28) x = Math.max(x, (hit.el.xRatio + hit.el.wRatio) * pxW + 16);
+                        else y = Math.max(y, (hit.el.yRatio + hit.el.hRatio) * pxH + 14);
                     }
 
                     words.forEach(w => {
@@ -1118,7 +1134,7 @@ $('generateExactBtn').onclick = async () => {
             s.addImage({ data: c.toDataURL('image/png'), x: 0, y: 0, w: pxW / dpi, h: pxH / dpi });
         }
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V12_ExactFont.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V13_ExactFont.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
