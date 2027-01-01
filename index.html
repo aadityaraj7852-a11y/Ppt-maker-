@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker — V11 (Font Ready + Line Wrap + Auto-Slide)</title>
+<title>Ultimate PPT Maker — V12 (UL Export Fix + Corner Image Resize)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
@@ -41,7 +41,6 @@ body.light-mode {
 
 * { box-sizing: border-box; }
 
-/* UI Font strictly locked */
 body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background: var(--bg-grad); color: var(--text-main); margin: 0; padding: 22px; min-height: 100vh;
@@ -162,7 +161,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
 
 .draggable-img-box {
     position: relative; z-index: 12; cursor: grab; user-select: none;
-    border: 2px dashed rgba(56, 189, 248, 0.7); border-radius: 12px;
+    border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 12px;
     overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); touch-action: none;
 }
 .draggable-img-box:active { cursor: grabbing; border-color: var(--accent); }
@@ -176,6 +175,12 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     position: absolute; top: 6px; right: 6px; background: #e11d48; color: #fff; border: none;
     width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 0.75em;
 }
+.img-resize-handle {
+    position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
+    background: var(--accent); color: #000; font-size: 12px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    cursor: nwse-resize; border-top-left-radius: 8px; touch-action: none;
+}
 .clearfix::after { content: ""; clear: both; display: table; }
 </style>
 </head>
@@ -185,8 +190,8 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
     <div class="left-panel">
         <div class="header-row">
             <div>
-                <h2>PPT Studio Pro V11</h2>
-                <span class="brand-sub">Font Ready • Line Wrap • Auto-Slide</span>
+                <h2>PPT Studio Pro V12</h2>
+                <span class="brand-sub">UL Export Fixed • Corner Resize • Auto-Slide</span>
             </div>
             <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
@@ -283,7 +288,7 @@ body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.9
             <span id="slideCountBadge" class="pill-badge">0 Slides</span>
         </div>
         <div class="tip-box">
-            <b>V11 Updates:</b> Exact-Font export में अब सभी weights (400/700) लोड होकर रेंडर होते हैं। Image को ऊपर-नीचे ड्रैग करने पर <b>सिर्फ़ उसी ऊँचाई की लाइनों</b> पर text wrap/collapse होता है, और <b>Auto-Fit Off</b> करने पर extra text अगली slide में जाता है।
+            <b>V12 Fixes:</b> (1) <code>&lt;ul&gt;</code> बुलेट पॉइंट्स अब Editable PPTX में भी पूरे एक्सपोर्ट होंगे (V11 में छूट गए थे)। (2) इमेज के नीचे-दाएँ कोने (<b>↘</b>) को खींचकर उसकी चौड़ाई और ऊँचाई resize करें।
         </div>
         <div id="preview" class="preview-list"></div>
     </div>
@@ -362,7 +367,7 @@ $('bgImgUpload').onchange = e => {
 };
 
 const DEMO_HTML = `<h1>राजस्थान का इतिहास — प्रमुख युद्ध</h1>
-<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे। इमेज को ऊपर-नीचे ड्रैग करें तो सिर्फ़ उसी हिस्से की लाइनें wrap होंगी।</p>
+<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे।</p>
 <h2>1. हल्दीघाटी का युद्ध (1576 ई.)</h2>
 <ul>
   <li>यह युद्ध <b>18 जून 1576</b> को हल्दीघाटी दर्रे में हुआ।</li>
@@ -504,10 +509,10 @@ $('importJsonBtn').onclick = () => {
     } catch (e) { alert('Invalid JSON: ' + e.message); }
 };
 
-$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV11'); renderPreview(); } };
+$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV12'); renderPreview(); } };
 
 function saveState() {
-    localStorage.setItem('pptStateProV11', JSON.stringify({
+    localStorage.setItem('pptStateProV12', JSON.stringify({
         data: DATA,
         margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
         fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
@@ -519,7 +524,7 @@ function saveState() {
 }
 
 function loadState() {
-    const raw = localStorage.getItem('pptStateProV11');
+    const raw = localStorage.getItem('pptStateProV12');
     if (raw) {
         const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
         if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
@@ -556,10 +561,10 @@ window.addImageToSlide = sIdx => {
             const img = new Image();
             img.onload = () => {
                 const c = document.createElement('canvas');
-                const maxW = 600; const ratio = Math.min(1, maxW / img.width);
+                const maxW = 700; const ratio = Math.min(1, maxW / img.width);
                 c.width = Math.round(img.width * ratio); c.height = Math.round(img.height * ratio);
                 c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                DATA[sIdx].push({ type: 'float-img', url: c.toDataURL('image/jpeg', 0.85), xRatio: 0.66, yRatio: 0.14, wRatio: 0.30, hRatio: 0.34 });
+                DATA[sIdx].push({ type: 'float-img', url: c.toDataURL('image/jpeg', 0.85), xRatio: 0.64, yRatio: 0.14, wRatio: 0.32, hRatio: 0.36 });
                 saveState(); renderPreview();
             };
             img.src = ev.target.result;
@@ -571,12 +576,19 @@ window.addImageToSlide = sIdx => {
 
 document.addEventListener('pointermove', e => {
     if (!dragState) return;
-    const { sIdx, eIdx, startX, startY, origX, origY, stageRect, boxW, boxH } = dragState;
-    const el = DATA[sIdx][eIdx];
-    el.xRatio = Math.max(0, Math.min(1 - (boxW / stageRect.width), origX + (e.clientX - startX) / stageRect.width));
-    el.yRatio = Math.max(0, Math.min(1 - (boxH / stageRect.height), origY + (e.clientY - startY) / stageRect.height));
-    dragState.boxEl.style.left = (el.xRatio * 100) + '%';
-    dragState.boxEl.style.top = (el.yRatio * 100) + '%';
+    const el = DATA[dragState.sIdx][dragState.eIdx];
+    if (dragState.mode === 'resize') {
+        const nw = Math.max(0.12, Math.min(1 - el.xRatio, dragState.origW + (e.clientX - dragState.startX) / dragState.stageRect.width));
+        const nh = Math.max(0.12, Math.min(1 - el.yRatio, dragState.origH + (e.clientY - dragState.startY) / dragState.stageRect.height));
+        el.wRatio = nw; el.hRatio = nh;
+        dragState.boxEl.style.width = (nw * 100) + '%';
+        dragState.boxEl.style.height = (nh * 100) + '%';
+    } else {
+        el.xRatio = Math.max(0, Math.min(1 - el.wRatio, dragState.origX + (e.clientX - dragState.startX) / dragState.stageRect.width));
+        el.yRatio = Math.max(0, Math.min(1 - el.hRatio, dragState.origY + (e.clientY - dragState.startY) / dragState.stageRect.height));
+        dragState.boxEl.style.left = (el.xRatio * 100) + '%';
+        dragState.boxEl.style.top = (el.yRatio * 100) + '%';
+    }
 });
 document.addEventListener('pointerup', () => { if (!dragState) return; dragState = null; saveState(); renderPreview(); });
 
@@ -613,12 +625,17 @@ function renderPreview() {
         floatImgs.forEach(({ el, eIdx }) => {
             const imgBox = document.createElement('div'); imgBox.className = 'draggable-img-box';
             imgBox.style.cssText = `position:absolute;left:${el.xRatio*100}%;top:${el.yRatio*100}%;width:${el.wRatio*100}%;height:${el.hRatio*100}%;`;
-            imgBox.innerHTML = `<img src="${el.url}"><span class="img-badge">Drag</span><button class="img-del-btn" onclick="delEl(${sIdx},${eIdx})">×</button>`;
+            imgBox.innerHTML = `<img src="${el.url}"><span class="img-badge">Drag</span><button class="img-del-btn" onclick="delEl(${sIdx},${eIdx})">×</button><div class="img-resize-handle" title="Resize">↘</div>`;
             imgBox.addEventListener('pointerdown', ev => {
                 if (ev.target.classList.contains('img-del-btn')) return;
                 ev.preventDefault();
-                const stageRect = stage.getBoundingClientRect(), rect = imgBox.getBoundingClientRect();
-                dragState = { sIdx, eIdx, startX: ev.clientX, startY: ev.clientY, origX: el.xRatio, origY: el.yRatio, stageRect, boxW: rect.width, boxH: rect.height, boxEl: imgBox };
+                const isResize = ev.target.classList.contains('img-resize-handle');
+                dragState = {
+                    sIdx, eIdx, mode: isResize ? 'resize' : 'move',
+                    startX: ev.clientX, startY: ev.clientY,
+                    origX: el.xRatio, origY: el.yRatio, origW: el.wRatio, origH: el.hRatio,
+                    stageRect: stage.getBoundingClientRect(), boxEl: imgBox
+                };
             });
             stage.appendChild(imgBox);
         });
@@ -628,7 +645,6 @@ function renderPreview() {
             if (el.type === 'meta' || el.type === 'float-img') return;
             const row = document.createElement('div'); row.className = 'el-row';
 
-            // Line-range aware wrap/collapse around dragged images
             if (el.type !== 'table' && floatImgs.length) {
                 const hit = floatImgs.find(f => curYRatio >= (f.el.yRatio - 0.08) && curYRatio <= (f.el.yRatio + f.el.hRatio + 0.04));
                 if (hit) {
@@ -747,7 +763,7 @@ function measureSlideHeight(slideEl, mctx, fontFam, bSize, lineMult, maxWpx, tab
     return totalH;
 }
 
-// 1) EDITABLE PPTX
+// 1) EDITABLE PPTX (UL EXPORT RESTORED)
 $('generateBtn').onclick = async () => {
     if (!DATA.length) return alert('No data!');
     const includeAns = $('includeAnswerToggle').checked;
@@ -865,6 +881,32 @@ $('generateBtn').onclick = async () => {
                     return;
                 }
 
+                if (el.type === 'ul' && el.items) {
+                    el.items.forEach(it => {
+                        it = normListItem(it);
+                        const txt = (it.important ? '☞ ' : '➭ ') + it.text;
+                        const lines = estimateLines(txt, maxWpx - 20, bSize, (it.text || '').includes('<b>'));
+                        const hPx = Math.ceil(lines * bSize * lineMult) + 8;
+                        if (yPx + hPx > bottomPx && yPx > m.top) newSlide();
+                        s.addText(toRuns(txt, colors.n, colors.b, Math.max(10, Math.round(bSize * 0.72))), {
+                            x: (m.left + 14) / dpi, y: yPx / dpi, w: (maxWpx - 14) / dpi, h: hPx / dpi, valign: 'top'
+                        });
+                        yPx += hPx;
+                        (it.sub || []).forEach(sub => {
+                            const sf = bSize * 0.92;
+                            const sl = estimateLines('➛ ' + sub, maxWpx - 44, sf, (sub || '').includes('<b>'));
+                            const sh = Math.ceil(sl * sf * lineMult) + 6;
+                            if (yPx + sh > bottomPx && yPx > m.top) newSlide();
+                            s.addText(toRuns('➛ ' + sub, colors.n, colors.b, Math.max(9, Math.round(sf * 0.72))), {
+                                x: (m.left + 38) / dpi, y: yPx / dpi, w: (maxWpx - 38) / dpi, h: sh / dpi, valign: 'top'
+                            });
+                            yPx += sh;
+                        });
+                    });
+                    yPx += 6;
+                    return;
+                }
+
                 const txt = el.text || '';
                 const isH = el.type === 'h1' || el.type === 'h2' || el.type === 'h3';
                 const fPx = el.type === 'h1' ? bSize * 1.35 : el.type === 'h2' ? bSize * 1.18 : el.type === 'h3' ? bSize * 1.06 : el.type === 'mcq-q' ? bSize * 1.06 : bSize;
@@ -894,7 +936,7 @@ $('generateBtn').onclick = async () => {
             });
         });
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V11_Editable.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V12_Editable.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
@@ -905,7 +947,7 @@ $('generateBtn').onclick = async () => {
     }
 };
 
-// 2) EXACT-FONT PPTX (FONT READY + AUTO-SLIDE)
+// 2) EXACT-FONT PPTX
 $('generateExactBtn').onclick = async () => {
     if (!DATA.length) return alert('No data!');
     const includeAns = $('includeAnswerToggle').checked;
@@ -1076,7 +1118,7 @@ $('generateExactBtn').onclick = async () => {
             s.addImage({ data: c.toDataURL('image/png'), x: 0, y: 0, w: pxW / dpi, h: pxH / dpi });
         }
 
-        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V11_ExactFont.pptx' });
+        await ppt.writeFile({ fileName: 'Study_Notes_Pro_V12_ExactFont.pptx' });
         btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
     } catch (err) {
         console.error(err);
