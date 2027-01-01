@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ultimate PPT Maker — V8 (PPT Font Lock + Draggable Image Wrap)</title>
+<title>Ultimate PPT Maker — V9 (Editable Fix & Font Lock)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;700&family=Hind:wght@400;700&family=Amita:wght@400;700&family=Tillana:wght@400;700&family=Yatra+One&family=Sura:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.9.0/dist/pptxgen.bundle.min.js"></script>
@@ -18,11 +18,11 @@
     --bg-grad: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12), transparent 40%),
                #070b14;
-    --card-bg: rgba(17, 24, 39, 0.86);
+    --card-bg: rgba(17, 24, 39, 0.88);
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
     --border: rgba(148, 163, 184, 0.18);
-    --input-bg: rgba(9, 13, 24, 0.88);
+    --input-bg: rgba(9, 13, 24, 0.9);
     --slide-bg: #000000;
     --table-border: rgba(255, 255, 255, 0.45);
     --ppt-font: 'Mukta', sans-serif;
@@ -37,7 +37,7 @@ body.light-mode {
     --bg-grad: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 35%),
                radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.08), transparent 40%),
                #f4f7fb;
-    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-bg: rgba(255, 255, 255, 0.94);
     --text-main: #0f172a;
     --text-muted: #475569;
     --border: rgba(15, 23, 42, 0.12);
@@ -60,7 +60,7 @@ body {
 
 .main-wrapper { display: flex; gap: 24px; max-width: 1640px; margin: 0 auto; align-items: flex-start; }
 .left-panel {
-    flex: 0 0 490px; background: var(--card-bg); backdrop-filter: blur(16px);
+    flex: 0 0 500px; background: var(--card-bg); backdrop-filter: blur(16px);
     padding: 22px; border-radius: 20px; border: 1px solid var(--border);
     position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow-y: auto;
 }
@@ -83,10 +83,10 @@ body {
 
 .theme-btn { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; cursor: pointer; font-weight: 700; }
 
-.section-label { color: var(--text-muted); font-weight: 700; margin-top: 16px; margin-bottom: 6px; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; }
+.section-label { color: var(--text-muted); font-weight: 700; margin-top: 16px; margin-bottom: 6px; font-size: 0.84em; text-transform: uppercase; letter-spacing: 0.05em; }
 textarea, input[type="number"], select {
     width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-top: 4px; font-size: 0.95em;
+    background: var(--input-bg); color: var(--text-main); font-family: inherit; margin-top: 4px; font-size: 0.94em;
 }
 input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; background: var(--input-bg); margin-top: 4px; }
 
@@ -110,7 +110,8 @@ input[type="color"] { width: 100%; height: 36px; padding: 2px; border-radius: 10
 .btn-generate { background: linear-gradient(135deg, #0ea5e9, #10b981); font-size: 1.08em; padding: 14px; margin-top: 18px; border-radius: 14px; }
 
 .demo-btn-group { display: flex; gap: 8px; margin-bottom: 6px; }
-.switch-row { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 10px; gap: 10px; }
+.switch-row span { font-weight: 700; font-size: 0.86em; }
 .switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .slider-round { position: absolute; cursor: pointer; inset: 0; background-color: #64748b; transition: .25s; border-radius: 24px; }
@@ -162,21 +163,20 @@ body.light-mode .slide-card::before { background: rgba(255, 255, 255, 0.82); }
 
 th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
 .preview-table-wrap { width: 100%; margin: 12px 0; overflow-x: auto; clear: both; }
-.preview-table { width: 100%; border-collapse: collapse; background: transparent !important; border: 1.5px solid var(--table-border); font-family: inherit; }
-.preview-table th, .preview-table td { padding: 9px 14px; text-align: left; border: 1px solid var(--table-border); background: transparent !important; font-family: inherit; }
+.preview-table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--table-border); font-family: inherit; }
+.preview-table th, .preview-table td { padding: 9px 14px; text-align: left; border: 1px solid var(--table-border); font-family: inherit; }
 .preview-table th { font-weight: 800; border-bottom: 2px solid var(--table-border); }
+.preview-table.is-transparent,
+.preview-table.is-transparent th,
+.preview-table.is-transparent td { background: transparent !important; }
+.preview-table.is-solid th { background: rgba(44, 62, 80, 0.92) !important; }
+.preview-table.is-solid td { background: rgba(11, 18, 32, 0.85) !important; }
+body.light-mode .preview-table.is-solid td { background: rgba(255, 255, 255, 0.95) !important; }
 
-/* Draggable Image with Text Wrap / Collapse */
 .draggable-img-box {
-    position: relative;
-    z-index: 12;
-    cursor: grab;
-    user-select: none;
-    border: 2px dashed rgba(56, 189, 248, 0.7);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    touch-action: none;
+    position: relative; z-index: 12; cursor: grab; user-select: none;
+    border: 2px dashed rgba(56, 189, 248, 0.7); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); touch-action: none;
 }
 .draggable-img-box:active { cursor: grabbing; border-color: var(--accent); }
 .draggable-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
@@ -198,8 +198,8 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
     <div class="left-panel">
         <div class="header-row">
             <div>
-                <h2>PPT Studio Pro V8</h2>
-                <span class="brand-sub">PPT-Only Fonts • Draggable Images • Text Wrap</span>
+                <h2>PPT Studio Pro V9</h2>
+                <span class="brand-sub">Editable Fix • Font Lock • Table BG Toggle</span>
             </div>
             <button id="themeToggle" class="theme-btn">🌙 Dark</button>
         </div>
@@ -222,9 +222,17 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
         </div>
 
         <div class="switch-row">
-            <span style="font-weight:700;font-size:0.88em;">उत्तर स्लाइड डाउनलोड में शामिल करें</span>
+            <span>उत्तर स्लाइड डाउनलोड में शामिल करें</span>
             <label class="switch">
                 <input type="checkbox" id="includeAnswerToggle" checked>
+                <span class="slider-round"></span>
+            </label>
+        </div>
+
+        <div class="switch-row">
+            <span>Transparent Table BG (Off = Solid Edit-Safe)</span>
+            <label class="switch">
+                <input type="checkbox" id="tableTransparentToggle" checked>
                 <span class="slider-round"></span>
             </label>
         </div>
@@ -241,10 +249,12 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
                     <option value="Amita">Amita</option>
                     <option value="Tillana">Tillana</option>
                     <option value="Yatra One">Yatra One</option>
+                    <option value="Mangal">Mangal (System Hindi)</option>
+                    <option value="Nirmala UI">Nirmala UI (Windows)</option>
                 </select>
             </div>
             <div><span class="mini-lbl">Base Size</span><input type="number" id="baseFontSize" value="28"></div>
-            <div><span class="mini-lbl">Line Gap</span><input type="number" id="lineSpacing" value="1.25" step="0.05"></div>
+            <div><span class="mini-lbl">Line Gap</span><input type="number" id="lineSpacing" value="1.35" step="0.05"></div>
         </div>
 
         <div class="section-label">Text Colors</div>
@@ -256,12 +266,12 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
             <div><span class="mini-lbl">Normal</span><input type="color" id="optColor" value="#ffffff"></div>
         </div>
 
-        <div class="section-label">Table Style (Transparent BG)</div>
+        <div class="section-label">Table Style</div>
         <div class="grid-4">
             <div><span class="mini-lbl">Header Text</span><input type="color" id="thTextColor" value="#ffeb3b"></div>
             <div><span class="mini-lbl">Cell Text</span><input type="color" id="tdTextColor" value="#ffffff"></div>
             <div><span class="mini-lbl">Outline</span><input type="color" id="tableBorderColor" value="#ffffff"></div>
-            <div><span class="mini-lbl">Bottom Gap</span><input type="number" id="tableBottomGap" value="24" min="0" max="120"></div>
+            <div><span class="mini-lbl">Bottom Gap</span><input type="number" id="tableBottomGap" value="26" min="0" max="120"></div>
         </div>
 
         <div class="section-label">Slide Margins (px)</div>
@@ -288,7 +298,7 @@ th[contenteditable="true"], td[contenteditable="true"] { display: table-cell; }
             <span id="slideCountBadge" class="pill-badge">0 Slides</span>
         </div>
         <div class="tip-box">
-            <b>V8 Updates:</b> ऐप के मेन्यू/बटन का फ़ॉन्ट लॉक है; सिर्फ़ <b>PPT स्लाइड और Table Header/Cells</b> पर फ़ॉन्ट लागू होगा। हर स्लाइड के <b>+ Image</b> से इमेज जोड़ें और माउस से ड्रैग करें — जहाँ इमेज होगी, टेक्स्ट वहाँ <b>collapse/wrap</b> होकर नीचे खिसक जाएगा।
+            <b>V9 Note:</b> Google Fonts (जैसे Mukta/Kalam) <code>.pptx</code> में embed नहीं होते; PowerPoint/WPS में सही फ़ॉन्ट के लिए वही फ़ॉन्ट सिस्टम में इंस्टॉल रखें या <b>Mangal / Nirmala UI</b> चुनें। Edit करते समय white-layer/overlap कम करने के लिए extra safety buffer और <b>Transparent Table BG Toggle</b> जोड़ा गया है।
         </div>
         <div id="preview" class="preview-list"></div>
     </div>
@@ -313,7 +323,9 @@ $('fontFamily').addEventListener('change', () => { applyPptFontAndTableStyles();
 ['lineSpacing', 'baseFontSize', 'tableBottomGap', 'tableBorderColor', 'thTextColor', 'tdTextColor', 'h1Color', 'h2Color', 'h3Color', 'boldColor', 'optColor', 'topM', 'bottomM', 'leftM', 'rightM'].forEach(id => {
     $(id).addEventListener('input', () => { applyPptFontAndTableStyles(); renderPreview(); saveState(); });
 });
-$('includeAnswerToggle').addEventListener('change', saveState);
+['includeAnswerToggle', 'tableTransparentToggle'].forEach(id => {
+    $(id).addEventListener('change', () => { renderPreview(); saveState(); });
+});
 
 $('themeToggle').onclick = () => {
     isLightMode = !isLightMode;
@@ -349,12 +361,13 @@ $('bgImgUpload').onchange = e => {
 };
 
 const DEMO_HTML = `<h1>राजस्थान का इतिहास — प्रमुख युद्ध</h1>
-<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे। आप + Image दबाकर इमेज को दाएँ या बाएँ ड्रैग करें तो टेक्स्ट अपने-आप सिकुड़कर नीचे आ जाएगा।</p>
+<p>यह एक सामान्य पैराग्राफ है। इसमें <b>महत्वपूर्ण शब्द</b> अलग रंग में दिखेंगे।</p>
 <table>
   <tr><th>क्र.सं.</th><th>युद्ध का नाम</th><th>वर्ष</th><th>विजेता</th></tr>
   <tr><td>1</td><td>तराइन का प्रथम युद्ध</td><td>1191 ई.</td><td>पृथ्वीराज चौहान</td></tr>
   <tr><td>2</td><td>खानवा का युद्ध</td><td>1527 ई.</td><td>बाबर</td></tr>
-</table>`;
+</table>
+<p><b>नोट:</b> टेबल के नीचे का यह टेक्स्ट अब बिना overlap के दिखेगा।</p>`;
 
 const DEMO_JSON = `[{"module":"इतिहास","question":"हल्दीघाटी का युद्ध कब हुआ?","option":["1576","1527","1582","1303"],"answer":"A","solution":"<b>18 जून 1576</b> को हुआ था।"}]`;
 $('demoHtmlBtn').onclick = () => { $('htmlArea').value = DEMO_HTML; };
@@ -478,20 +491,21 @@ $('importJsonBtn').onclick = () => {
     } catch (e) { alert('Invalid JSON: ' + e.message); }
 };
 
-$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV8'); renderPreview(); } };
+$('clearBtn').onclick = () => { if (confirm('Clear all?')) { DATA = []; $('htmlArea').value = ''; localStorage.removeItem('pptStateProV9'); renderPreview(); } };
 
 function saveState() {
-    localStorage.setItem('pptStateProV8', JSON.stringify({
+    localStorage.setItem('pptStateProV9', JSON.stringify({
         data: DATA,
         margins: { t: $('topM').value, b: $('bottomM').value, l: $('leftM').value, r: $('rightM').value },
         fonts: { fam: $('fontFamily').value, size: $('baseFontSize').value, line: $('lineSpacing').value },
         colors: { h1: $('h1Color').value, h2: $('h2Color').value, h3: $('h3Color').value, bold: $('boldColor').value, opt: $('optColor').value, thTxt: $('thTextColor').value, tdTxt: $('tdTextColor').value, tBorder: $('tableBorderColor').value },
-        tableGap: $('tableBottomGap').value, bg: $('bgSelect').value, theme: isLightMode, customBg: customBgDataUrl, htmlBox: $('htmlArea').value, includeAnswer: $('includeAnswerToggle').checked
+        tableGap: $('tableBottomGap').value, bg: $('bgSelect').value, theme: isLightMode, customBg: customBgDataUrl,
+        htmlBox: $('htmlArea').value, includeAnswer: $('includeAnswerToggle').checked, tableTransparent: $('tableTransparentToggle').checked
     }));
 }
 
 function loadState() {
-    const raw = localStorage.getItem('pptStateProV8');
+    const raw = localStorage.getItem('pptStateProV9');
     if (raw) {
         const st = JSON.parse(raw); DATA = st.data || []; $('htmlArea').value = st.htmlBox || '';
         if (st.margins) { $('topM').value = st.margins.t; $('bottomM').value = st.margins.b; $('leftM').value = st.margins.l; $('rightM').value = st.margins.r; }
@@ -506,6 +520,7 @@ function loadState() {
         if ($('bgSelect').value === 'custom') $('bgImgUpload').style.display = 'block';
         isLightMode = !!st.theme; if (isLightMode) { document.body.classList.add('light-mode'); $('themeToggle').innerText = '☀️ Light'; }
         $('includeAnswerToggle').checked = st.includeAnswer !== undefined ? st.includeAnswer : true;
+        $('tableTransparentToggle').checked = st.tableTransparent !== undefined ? st.tableTransparent : true;
     }
     applyPptFontAndTableStyles(); renderPreview();
 }
@@ -529,12 +544,7 @@ window.addImageToSlide = sIdx => {
                 const maxW = 600; const ratio = Math.min(1, maxW / img.width);
                 c.width = Math.round(img.width * ratio); c.height = Math.round(img.height * ratio);
                 c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                // Normalized coordinates (0..1) inside slide stage so drag & wrap stay responsive
-                DATA[sIdx].push({
-                    type: 'float-img',
-                    url: c.toDataURL('image/jpeg', 0.85),
-                    xRatio: 0.66, yRatio: 0.12, wRatio: 0.30, hRatio: 0.36
-                });
+                DATA[sIdx].push({ type: 'float-img', url: c.toDataURL('image/jpeg', 0.85), xRatio: 0.66, yRatio: 0.12, wRatio: 0.30, hRatio: 0.36 });
                 saveState(); renderPreview();
             };
             img.src = ev.target.result;
@@ -547,21 +557,13 @@ window.addImageToSlide = sIdx => {
 document.addEventListener('pointermove', e => {
     if (!dragState) return;
     const { sIdx, eIdx, startX, startY, origX, origY, stageRect, boxW, boxH } = dragState;
-    const dx = (e.clientX - startX) / stageRect.width;
-    const dy = (e.clientY - startY) / stageRect.height;
     const el = DATA[sIdx][eIdx];
-    el.xRatio = Math.max(0, Math.min(1 - (boxW / stageRect.width), origX + dx));
-    el.yRatio = Math.max(0, Math.min(1 - (boxH / stageRect.height), origY + dy));
+    el.xRatio = Math.max(0, Math.min(1 - (boxW / stageRect.width), origX + (e.clientX - startX) / stageRect.width));
+    el.yRatio = Math.max(0, Math.min(1 - (boxH / stageRect.height), origY + (e.clientY - startY) / stageRect.height));
     dragState.boxEl.style.left = (el.xRatio * 100) + '%';
     dragState.boxEl.style.top = (el.yRatio * 100) + '%';
 });
-
-document.addEventListener('pointerup', () => {
-    if (!dragState) return;
-    dragState = null;
-    saveState();
-    renderPreview();
-});
+document.addEventListener('pointerup', () => { if (!dragState) return; dragState = null; saveState(); renderPreview(); });
 
 function renderPreview() {
     const box = $('preview'); box.innerHTML = '';
@@ -572,7 +574,8 @@ function renderPreview() {
     const thTxt = $('thTextColor').value, tdTxt = $('tdTextColor').value, tBorder = $('tableBorderColor').value;
     const tGap = parseInt($('tableBottomGap').value) || 0;
     const bSize = parseInt($('baseFontSize').value) || 28;
-    const lineGap = parseFloat($('lineSpacing').value) || 1.25;
+    const lineGap = parseFloat($('lineSpacing').value) || 1.35;
+    const isTrans = $('tableTransparentToggle').checked;
     const bgUrl = getBgUrl();
 
     DATA.forEach((slide, sIdx) => {
@@ -591,22 +594,15 @@ function renderPreview() {
         card.appendChild(hdr);
 
         const stage = document.createElement('div'); stage.className = 'slide-stage clearfix';
-
         const floatImgs = slide.map((el, eIdx) => ({ el, eIdx })).filter(x => x.el.type === 'float-img');
         floatImgs.forEach(({ el, eIdx }) => {
-            const imgBox = document.createElement('div');
-            imgBox.className = 'draggable-img-box';
-            imgBox.style.position = 'absolute';
-            imgBox.style.left = (el.xRatio * 100) + '%';
-            imgBox.style.top = (el.yRatio * 100) + '%';
-            imgBox.style.width = (el.wRatio * 100) + '%';
-            imgBox.style.height = (el.hRatio * 100) + '%';
+            const imgBox = document.createElement('div'); imgBox.className = 'draggable-img-box';
+            imgBox.style.cssText = `position:absolute;left:${el.xRatio*100}%;top:${el.yRatio*100}%;width:${el.wRatio*100}%;height:${el.hRatio*100}%;`;
             imgBox.innerHTML = `<img src="${el.url}"><span class="img-badge">Drag</span><button class="img-del-btn" onclick="delEl(${sIdx},${eIdx})">×</button>`;
             imgBox.addEventListener('pointerdown', ev => {
                 if (ev.target.classList.contains('img-del-btn')) return;
                 ev.preventDefault();
-                const stageRect = stage.getBoundingClientRect();
-                const rect = imgBox.getBoundingClientRect();
+                const stageRect = stage.getBoundingClientRect(), rect = imgBox.getBoundingClientRect();
                 dragState = { sIdx, eIdx, startX: ev.clientX, startY: ev.clientY, origX: el.xRatio, origY: el.yRatio, stageRect, boxW: rect.width, boxH: rect.height, boxEl: imgBox };
             });
             stage.appendChild(imgBox);
@@ -615,16 +611,10 @@ function renderPreview() {
         slide.forEach((el, eIdx) => {
             if (el.type === 'meta' || el.type === 'float-img') return;
             const row = document.createElement('div'); row.className = 'el-row';
-
-            // Collapse/wrap text around right/left positioned images in preview
             const rightImg = floatImgs.find(f => f.el.xRatio > 0.55);
             const leftImg = floatImgs.find(f => f.el.xRatio < 0.25);
-            if (rightImg && el.type !== 'table') {
-                row.style.paddingRight = Math.round(rightImg.el.wRatio * 100 + 3) + '%';
-            }
-            if (leftImg && el.type !== 'table') {
-                row.style.paddingLeft = Math.round(leftImg.el.wRatio * 100 + 3) + '%';
-            }
+            if (rightImg && el.type !== 'table') row.style.paddingRight = Math.round(rightImg.el.wRatio * 100 + 3) + '%';
+            if (leftImg && el.type !== 'table') row.style.paddingLeft = Math.round(leftImg.el.wRatio * 100 + 3) + '%';
 
             const ctrl = document.createElement('div'); ctrl.className = 'el-ctrl';
             ctrl.innerHTML = `<button onclick="moveEl(${sIdx},${eIdx},-1)"><i class="fa fa-arrow-up"></i></button>
@@ -640,7 +630,9 @@ function renderPreview() {
                 node.onblur = e => { DATA[sIdx][eIdx].text = e.target.innerText; saveState(); };
             } else if (el.type === 'table') {
                 node = document.createElement('div'); node.className = 'preview-table-wrap'; node.style.marginBottom = tGap + 'px';
-                const tbl = document.createElement('table'); tbl.className = 'preview-table'; tbl.style.borderColor = tBorder;
+                const tbl = document.createElement('table');
+                tbl.className = 'preview-table ' + (isTrans ? 'is-transparent' : 'is-solid');
+                tbl.style.borderColor = tBorder;
                 el.rows.forEach((r, rIdx) => {
                     const tr = document.createElement('tr');
                     r.forEach((cell, cIdx) => {
@@ -662,10 +654,8 @@ function renderPreview() {
                 node.contentEditable = 'true'; node.innerHTML = formatPreviewText(el.text, bc);
                 node.onblur = e => { DATA[sIdx][eIdx].text = e.target.innerText; saveState(); };
             }
-
             row.appendChild(node); row.appendChild(ctrl); stage.appendChild(row);
         });
-
         card.appendChild(stage); box.appendChild(card);
     });
 }
@@ -686,7 +676,8 @@ $('generateBtn').onclick = async () => {
 
     const fontFam = $('fontFamily').value;
     const bSize = +$('baseFontSize').value || 28;
-    const lineMult = +$('lineSpacing').value || 1.25;
+    const lineMult = +$('lineSpacing').value || 1.35;
+    const isTrans = $('tableTransparentToggle').checked;
     const colors = {
         h1: $('h1Color').value.replace('#', ''), h2: $('h2Color').value.replace('#', ''), h3: $('h3Color').value.replace('#', ''),
         b: $('boldColor').value.replace('#', ''), n: $('optColor').value.replace('#', ''),
@@ -725,14 +716,11 @@ $('generateBtn').onclick = async () => {
         let s = ppt.addSlide();
         if (bgUrl) s.background = { data: bgUrl }; else s.background = { color: isLightMode ? 'FFFFFF' : '000000' };
 
-        // Export dragged images onto PPTX slide
         slideEl.filter(el => el.type === 'float-img').forEach(imgEl => {
             s.addImage({
                 data: imgEl.url,
-                x: (imgEl.xRatio * pxW) / dpi,
-                y: (imgEl.yRatio * pxH) / dpi,
-                w: (imgEl.wRatio * pxW) / dpi,
-                h: (imgEl.hRatio * pxH) / dpi
+                x: (imgEl.xRatio * pxW) / dpi, y: (imgEl.yRatio * pxH) / dpi,
+                w: (imgEl.wRatio * pxW) / dpi, h: (imgEl.hRatio * pxH) / dpi
             });
         });
 
@@ -742,25 +730,27 @@ $('generateBtn').onclick = async () => {
             if (el.type === 'meta' || el.type === 'float-img') return;
 
             if (el.type === 'table') {
-                yPx += 10;
+                yPx += 12;
                 const cols = el.rows[0].length || 1; const colWpx = maxWpx / cols;
                 const tFontPx = Math.round(bSize * 0.85); const tPt = Math.round(tFontPx * 0.72);
                 const borderObj = { pt: 1.25, color: colors.border };
                 const rowHeightsPx = el.rows.map((r, rIdx) => {
                     let maxL = 1;
                     r.forEach(c => { const l = estimateLines(c, colWpx - 24, tFontPx, rIdx === 0 || c.includes('<b>')); if (l > maxL) maxL = l; });
-                    return Math.max(46, Math.ceil(maxL * tFontPx * 1.38 + 20));
+                    return Math.max(52, Math.ceil(maxL * tFontPx * 1.48 + 26));
                 });
                 const totalHpx = rowHeightsPx.reduce((a, b) => a + b, 0);
+                if (yPx + totalHpx > bottomPx && yPx > m.top) { s = ppt.addSlide(); yPx = m.top; }
+
                 const pptRows = el.rows.map((r, rIdx) => r.map(c => ({
                     text: c.replace(/<\/?b>/g, ''),
                     options: {
                         fontFace: fontFam, fontSize: tPt, lang: 'hi-IN',
                         color: rIdx === 0 ? colors.th : colors.td,
                         bold: rIdx === 0 || c.includes('<b>'),
-                        fill: { transparency: 100 },
+                        fill: isTrans ? { transparency: 100 } : { color: rIdx === 0 ? '2C3E50' : (isLightMode ? 'FFFFFF' : '0B1220') },
                         border: [borderObj, borderObj, borderObj, borderObj],
-                        valign: 'middle', margin: [8, 10, 8, 10]
+                        valign: 'middle', margin: [10, 12, 10, 12]
                     }
                 })));
                 s.addTable(pptRows, { x: m.left / dpi, y: yPx / dpi, w: maxWpx / dpi, rowH: rowHeightsPx.map(h => h / dpi), autoPage: false });
@@ -772,7 +762,7 @@ $('generateBtn').onclick = async () => {
             const fPx = el.type === 'h1' ? bSize * 1.4 : el.type === 'h2' ? bSize * 1.2 : el.type === 'h3' ? bSize * 1.08 : el.type === 'mcq-q' ? bSize * 1.08 : bSize;
             const colHex = isH ? colors[el.type] : (el.type === 'mcq-q' ? colors.h1 : colors.n);
             const lines = estimateLines(el.text, maxWpx, fPx, isH || el.text.includes('<b>'));
-            const hPx = lines * fPx * lineMult + (isH ? 12 : 6);
+            const hPx = Math.ceil(lines * fPx * lineMult) + (isH ? 18 : 12);
             if (yPx + hPx > bottomPx && yPx > m.top) { s = ppt.addSlide(); yPx = m.top; }
 
             const runs = isH
@@ -784,7 +774,7 @@ $('generateBtn').onclick = async () => {
         });
     });
 
-    ppt.writeFile({ fileName: 'Study_Notes_Pro_V8.pptx' }).then(() => {
+    ppt.writeFile({ fileName: 'Study_Notes_Pro_V9.pptx' }).then(() => {
         btn.disabled = false; btn.innerHTML = '<i class="fa fa-check"></i> Downloaded!';
         setTimeout(() => { btn.innerHTML = '<i class="fa fa-download"></i> Generate PPTX File'; }, 2500);
     });
